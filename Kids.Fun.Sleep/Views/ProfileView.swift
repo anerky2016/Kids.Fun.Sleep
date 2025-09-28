@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ProfileView: View {
     @EnvironmentObject var sessionManager: SessionManager
+    @Environment(\.colorScheme) var colorScheme
     @State private var showingReminderSettings = false
     @State private var showingAbout = false
     
@@ -29,7 +30,7 @@ struct ProfileView: View {
 
                         Text("Progress with pride.")
                             .font(.system(size: 14, weight: .regular))
-                            .foregroundColor(Color(hex: "#B0B0B0"))
+                            .foregroundColor(colorScheme == .dark ? Color(hex: "#B0B0B0") : Color(hex: "#707070"))
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 20)
@@ -59,7 +60,7 @@ struct ProfileView: View {
                     VStack(alignment: .leading, spacing: 12) {
                         Text("Your Progress")
                             .font(.system(size: 18, weight: .semibold))
-                            .foregroundColor(.white)
+                            .foregroundColor(colorScheme == .dark ? .white : Color(hex: "#222222"))
                             .padding(.horizontal, 20)
                         
                         // Progress Cards
@@ -95,7 +96,7 @@ struct ProfileView: View {
                     VStack(alignment: .leading, spacing: 12) {
                         Text("Settings")
                             .font(.system(size: 18, weight: .semibold))
-                            .foregroundColor(.white)
+                            .foregroundColor(colorScheme == .dark ? .white : Color(hex: "#222222"))
                             .padding(.horizontal, 20)
                         
                         VStack(spacing: 12) {
@@ -130,7 +131,7 @@ struct ProfileView: View {
                     VStack(alignment: .leading, spacing: 12) {
                         Text("Content")
                             .font(.system(size: 18, weight: .semibold))
-                            .foregroundColor(.white)
+                            .foregroundColor(colorScheme == .dark ? .white : Color(hex: "#222222"))
                             .padding(.horizontal, 20)
                         
                         VStack(spacing: 12) {
@@ -157,7 +158,7 @@ struct ProfileView: View {
                     VStack(alignment: .leading, spacing: 12) {
                         Text("Support")
                             .font(.system(size: 18, weight: .semibold))
-                            .foregroundColor(.white)
+                            .foregroundColor(colorScheme == .dark ? .white : Color(hex: "#222222"))
                             .padding(.horizontal, 20)
                         
                         VStack(spacing: 12) {
@@ -194,7 +195,9 @@ struct ProfileView: View {
             .navigationBarTitleDisplayMode(.inline)
             .background(
                 LinearGradient(
-                    colors: [Color(hex: "#0D0E1A"), Color(hex: "#1A1C2C")],
+                    colors: colorScheme == .dark ? 
+                        [Color(hex: "#0D0E1A"), Color(hex: "#1A1C2C")] :
+                        [Color(hex: "#FFFFFF"), Color(hex: "#F7F5F9")],
                     startPoint: .top,
                     endPoint: .bottom
                 )
@@ -216,6 +219,7 @@ struct ProfileProgressCard: View {
     let value: String
     let label: String
     let gradientColors: [Color]
+    @Environment(\.colorScheme) var colorScheme
     
     var body: some View {
         HStack(spacing: 16) {
@@ -232,10 +236,10 @@ struct ProfileProgressCard: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(value)
                     .font(.system(size: 28, weight: .bold))
-                    .foregroundColor(.white)
+                    .foregroundColor(colorScheme == .dark ? .white : Color(hex: "#222222"))
                 Text(label)
                     .font(.system(size: 14, weight: .regular))
-                    .foregroundColor(Color(hex: "#A0A0A0"))
+                    .foregroundColor(colorScheme == .dark ? Color(hex: "#A0A0A0") : Color(hex: "#808080"))
             }
             
             Spacer()
@@ -243,12 +247,13 @@ struct ProfileProgressCard: View {
         .padding(20)
         .background(
             RoundedRectangle(cornerRadius: 16)
-                .fill(.ultraThinMaterial)
+                .fill(colorScheme == .dark ? Color.clear : Color.white)
+                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16))
                 .overlay(
                     RoundedRectangle(cornerRadius: 16)
                         .stroke(
                             LinearGradient(
-                                colors: gradientColors.map { $0.opacity(0.3) },
+                                colors: gradientColors.map { $0.opacity(0.4) },
                                 startPoint: .topLeading,
                                 endPoint: .bottomTrailing
                             ),
@@ -256,7 +261,10 @@ struct ProfileProgressCard: View {
                         )
                 )
         )
-        .shadow(color: .black.opacity(0.05), radius: 2, x: 0, y: 1)
+        .shadow(
+            color: colorScheme == .dark ? .black.opacity(0.05) : Color(hex: "#E0E0E0"),
+            radius: 2, x: 0, y: 1
+        )
     }
 }
 
@@ -265,6 +273,7 @@ struct SettingsCard<Destination: View>: View {
     let title: String
     let gradientColors: [Color]
     let destination: () -> Destination
+    @Environment(\.colorScheme) var colorScheme
     
     var body: some View {
         NavigationLink(destination: destination()) {
@@ -281,23 +290,24 @@ struct SettingsCard<Destination: View>: View {
                 
                 Text(title)
                     .font(.system(size: 16, weight: .medium))
-                    .foregroundColor(.white)
+                    .foregroundColor(colorScheme == .dark ? .white : Color(hex: "#222222"))
                 
                 Spacer()
                 
                 Image(systemName: "chevron.right")
                     .font(.system(size: 14, weight: .medium))
-                    .foregroundColor(Color(hex: "#808080"))
+                    .foregroundColor(colorScheme == .dark ? Color(hex: "#808080") : Color(hex: "#999999"))
             }
             .padding(20)
             .background(
                 RoundedRectangle(cornerRadius: 16)
-                    .fill(.ultraThinMaterial)
+                    .fill(colorScheme == .dark ? Color.clear : Color.white)
+                    .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16))
                     .overlay(
                         RoundedRectangle(cornerRadius: 16)
                             .stroke(
                                 LinearGradient(
-                                    colors: gradientColors.map { $0.opacity(0.3) },
+                                    colors: gradientColors.map { $0.opacity(0.4) },
                                     startPoint: .topLeading,
                                     endPoint: .bottomTrailing
                                 ),
@@ -305,7 +315,10 @@ struct SettingsCard<Destination: View>: View {
                             )
                     )
             )
-            .shadow(color: .black.opacity(0.05), radius: 2, x: 0, y: 1)
+            .shadow(
+                color: colorScheme == .dark ? .black.opacity(0.05) : Color(hex: "#E0E0E0"),
+                radius: 2, x: 0, y: 1
+            )
         }
         .buttonStyle(PlainButtonStyle())
     }

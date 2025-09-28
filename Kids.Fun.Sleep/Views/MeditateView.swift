@@ -3,6 +3,7 @@ import SwiftUI
 struct MeditateView: View {
     @EnvironmentObject var audioManager: AudioManager
     @EnvironmentObject var sessionManager: SessionManager
+    @Environment(\.colorScheme) var colorScheme
     @StateObject private var contentData = ContentData()
     
     @State private var selectedTheme: Meditation.MeditationTheme? = nil
@@ -109,7 +110,17 @@ struct MeditateView: View {
                 }
             }
             .navigationTitle("Authentic Self")
-            .background(AnimatedRainbowBackground())
+            .background(
+                colorScheme == .dark ? 
+                    AnyView(AnimatedRainbowBackground()) :
+                    AnyView(
+                        LinearGradient(
+                            colors: [Color(hex: "#FFFFFF"), Color(hex: "#F7F5F9")],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                    )
+            )
         }
     }
 }
@@ -118,6 +129,7 @@ struct MeditationDetailCard: View {
     let meditation: Meditation
     @EnvironmentObject var audioManager: AudioManager
     @EnvironmentObject var sessionManager: SessionManager
+    @Environment(\.colorScheme) var colorScheme
     
     var body: some View {
         Button(action: {
@@ -152,7 +164,7 @@ struct MeditationDetailCard: View {
                                     )
                                 )
                         )
-                        .foregroundColor(.white)
+                        .foregroundColor(colorScheme == .dark ? .white : Color(hex: "#222222"))
                 }
                 
                 // Title and Description
@@ -164,7 +176,7 @@ struct MeditationDetailCard: View {
                     
                     Text(meditation.description)
                         .font(.subheadline)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(colorScheme == .dark ? .secondary : Color(hex: "#808080"))
                         .multilineTextAlignment(.leading)
                 }
                 
@@ -173,11 +185,11 @@ struct MeditationDetailCard: View {
                     HStack(spacing: 4) {
                         Image(systemName: "clock.fill")
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundColor(colorScheme == .dark ? .secondary : Color(hex: "#808080"))
                         
                         Text(formatDuration(meditation.duration))
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundColor(colorScheme == .dark ? .secondary : Color(hex: "#808080"))
                     }
                     
                     Spacer()
@@ -205,12 +217,13 @@ struct MeditationDetailCard: View {
             .padding()
             .background(
                 RoundedRectangle(cornerRadius: 16)
-                    .fill(.ultraThinMaterial)
+                    .fill(colorScheme == .dark ? Color.clear : Color.white)
+                    .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16))
                     .overlay(
                         RoundedRectangle(cornerRadius: 16)
                             .stroke(
                                 LinearGradient(
-                                    colors: getElegantCategoryColors(meditation.theme).map { $0.opacity(0.3) },
+                                    colors: getElegantCategoryColors(meditation.theme).map { $0.opacity(0.4) },
                                     startPoint: .topLeading,
                                     endPoint: .bottomTrailing
                                 ),
@@ -218,7 +231,10 @@ struct MeditationDetailCard: View {
                             )
                     )
             )
-            .shadow(color: .black.opacity(0.05), radius: 2, x: 0, y: 1)
+            .shadow(
+                color: colorScheme == .dark ? .black.opacity(0.05) : Color(hex: "#E0E0E0"),
+                radius: 2, x: 0, y: 1
+            )
         }
         .buttonStyle(PlainButtonStyle())
     }

@@ -3,6 +3,7 @@ import SwiftUI
 struct SoundsView: View {
     @EnvironmentObject var audioManager: AudioManager
     @EnvironmentObject var sessionManager: SessionManager
+    @Environment(\.colorScheme) var colorScheme
     @StateObject private var contentData = ContentData()
     
     @State private var selectedCategory: SleepSound.SoundCategory? = nil
@@ -67,7 +68,17 @@ struct SoundsView: View {
                 }
             }
             .navigationTitle("Rainbow Sounds")
-            .background(AnimatedRainbowBackground())
+            .background(
+                colorScheme == .dark ? 
+                    AnyView(AnimatedRainbowBackground()) :
+                    AnyView(
+                        LinearGradient(
+                            colors: [Color(hex: "#FFFFFF"), Color(hex: "#F7F5F9")],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                    )
+            )
         }
     }
 }
@@ -76,6 +87,7 @@ struct SoundDetailCard: View {
     let sound: SleepSound
     @EnvironmentObject var audioManager: AudioManager
     @EnvironmentObject var sessionManager: SessionManager
+    @Environment(\.colorScheme) var colorScheme
     
     var body: some View {
         Button(action: {
@@ -110,7 +122,7 @@ struct SoundDetailCard: View {
                                     )
                                 )
                         )
-                        .foregroundColor(.primary)
+                        .foregroundColor(colorScheme == .dark ? .primary : Color(hex: "#222222"))
                 }
                 
                 // Title and Description
@@ -122,7 +134,7 @@ struct SoundDetailCard: View {
                     
                     Text(sound.description)
                         .font(.caption)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(colorScheme == .dark ? .secondary : Color(hex: "#808080"))
                         .multilineTextAlignment(.leading)
                 }
                 
@@ -148,12 +160,13 @@ struct SoundDetailCard: View {
             .padding()
             .background(
                 RoundedRectangle(cornerRadius: 16)
-                    .fill(.ultraThinMaterial)
+                    .fill(colorScheme == .dark ? Color.clear : Color.white)
+                    .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16))
                     .overlay(
                         RoundedRectangle(cornerRadius: 16)
                             .stroke(
                                 LinearGradient(
-                                    colors: getElegantCategoryColors(sound.category).map { $0.opacity(0.3) },
+                                    colors: getElegantCategoryColors(sound.category).map { $0.opacity(0.4) },
                                     startPoint: .topLeading,
                                     endPoint: .bottomTrailing
                                 ),
@@ -161,7 +174,10 @@ struct SoundDetailCard: View {
                             )
                     )
             )
-            .shadow(color: .black.opacity(0.05), radius: 2, x: 0, y: 1)
+            .shadow(
+                color: colorScheme == .dark ? .black.opacity(0.05) : Color(hex: "#E0E0E0"),
+                radius: 2, x: 0, y: 1
+            )
         }
         .buttonStyle(PlainButtonStyle())
     }
@@ -234,6 +250,7 @@ struct CategoryChip: View {
     let title: String
     let isSelected: Bool
     let action: () -> Void
+    @Environment(\.colorScheme) var colorScheme
     
     var body: some View {
         Button(action: action) {
@@ -244,7 +261,8 @@ struct CategoryChip: View {
                 .padding(.vertical, 8)
                 .background(
                     RoundedRectangle(cornerRadius: 20)
-                        .fill(.ultraThinMaterial)
+                        .fill(colorScheme == .dark ? Color.clear : Color.white)
+                        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 20))
                         .overlay(
                             RoundedRectangle(cornerRadius: 20)
                                 .stroke(
@@ -257,7 +275,7 @@ struct CategoryChip: View {
                             radius: isSelected ? 4 : 0
                         )
                 )
-                .foregroundColor(isSelected ? .primary : .secondary)
+                .foregroundColor(isSelected ? (colorScheme == .dark ? .primary : Color(hex: "#222222")) : (colorScheme == .dark ? .secondary : Color(hex: "#808080")))
         }
         .buttonStyle(PlainButtonStyle())
     }

@@ -3,6 +3,7 @@ import SwiftUI
 struct HomeView: View {
     @EnvironmentObject var audioManager: AudioManager
     @EnvironmentObject var sessionManager: SessionManager
+    @Environment(\.colorScheme) var colorScheme
     @StateObject private var contentData = ContentData()
     
     @State private var selectedTimer: SleepTimer = .thirtyMinutes
@@ -42,7 +43,15 @@ struct HomeView: View {
             }
             .navigationTitle("Sleep Sounds")
             .background(
-                AnimatedRainbowBackground()
+                colorScheme == .dark ? 
+                    AnyView(AnimatedRainbowBackground()) :
+                    AnyView(
+                        LinearGradient(
+                            colors: [Color(hex: "#FFFFFF"), Color(hex: "#F7F5F9")],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                    )
             )
         }
         .sheet(isPresented: $showingTimerPicker) {
@@ -72,7 +81,7 @@ struct HomeView: View {
             
             Text("Sleep peacefully, love proudly.")
                 .font(.system(size: 14, weight: .regular))
-                .foregroundColor(Color(hex: "#B0B0B0"))
+                .foregroundColor(colorScheme == .dark ? Color(hex: "#B0B0B0") : Color(hex: "#707070"))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 20)
@@ -676,6 +685,7 @@ struct ProgressCard: View {
     let value: String
     let label: String
     let gradientColors: [Color]
+    @Environment(\.colorScheme) var colorScheme
     
     var body: some View {
         VStack(spacing: 8) {
@@ -691,28 +701,31 @@ struct ProgressCard: View {
             
             Text(value)
                 .font(.system(size: 28, weight: .bold))
-                .foregroundColor(.white)
+                .foregroundColor(colorScheme == .dark ? .white : Color(hex: "#222222"))
             
             Text(label)
                 .font(.system(size: 12, weight: .regular))
-                .foregroundColor(Color(hex: "#A0A0A0"))
+                .foregroundColor(colorScheme == .dark ? Color(hex: "#A0A0A0") : Color(hex: "#808080"))
         }
         .frame(width: 165, height: 100)
         .background(
             RoundedRectangle(cornerRadius: 16)
-                .fill(Color(hex: "#1A1C2C"))
+                .fill(colorScheme == .dark ? Color(hex: "#1A1C2C") : Color.white)
                 .overlay(
                     RoundedRectangle(cornerRadius: 16)
                         .stroke(
                             LinearGradient(
-                                colors: gradientColors.map { $0.opacity(0.5) },
+                                colors: gradientColors.map { $0.opacity(0.4) },
                                 startPoint: .topLeading,
                                 endPoint: .bottomTrailing
                             ),
                             lineWidth: 1
                         )
                 )
-                .shadow(color: .black.opacity(0.2), radius: 2, x: 0, y: 1)
+                .shadow(
+                    color: colorScheme == .dark ? .black.opacity(0.2) : Color(hex: "#E0E0E0"),
+                    radius: 2, x: 0, y: 1
+                )
         )
     }
 }
@@ -722,6 +735,7 @@ struct ProgressCard: View {
 struct QuickStartCard: View {
     let sound: SleepSound
     @EnvironmentObject var audioManager: AudioManager
+    @Environment(\.colorScheme) var colorScheme
     @State private var isPressed = false
     
     var body: some View {
@@ -741,26 +755,29 @@ struct QuickStartCard: View {
                 
                 Text(sound.name)
                     .font(.system(size: 16, weight: .medium))
-                    .foregroundColor(.white)
+                    .foregroundColor(colorScheme == .dark ? .white : Color(hex: "#222222"))
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
             }
             .frame(width: 160, height: 100)
             .background(
                 RoundedRectangle(cornerRadius: 16)
-                    .fill(Color(hex: "#1A1C2C"))
+                    .fill(colorScheme == .dark ? Color(hex: "#1A1C2C") : Color.white)
                     .overlay(
                         RoundedRectangle(cornerRadius: 16)
                             .stroke(
                                 LinearGradient(
-                                    colors: getCategoryGradientColors(sound.category).map { $0.opacity(0.5) },
+                                    colors: getCategoryGradientColors(sound.category).map { $0.opacity(0.4) },
                                     startPoint: .topLeading,
                                     endPoint: .bottomTrailing
                                 ),
                                 lineWidth: 1
                             )
                     )
-                    .shadow(color: .black.opacity(0.2), radius: 2, x: 0, y: 1)
+                    .shadow(
+                        color: colorScheme == .dark ? .black.opacity(0.2) : Color(hex: "#E0E0E0"),
+                        radius: 2, x: 0, y: 1
+                    )
             )
             .scaleEffect(isPressed ? 0.95 : 1.0)
             .shadow(
