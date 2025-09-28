@@ -10,7 +10,7 @@ struct ContentView: View {
             HomeView()
                 .tabItem {
                     Image(systemName: "house.fill")
-                    Text("Home")
+                    Text("Safe Space")
                 }
                 .environmentObject(audioManager)
                 .environmentObject(sessionManager)
@@ -18,7 +18,7 @@ struct ContentView: View {
             SoundsView()
                 .tabItem {
                     Image(systemName: "waveform")
-                    Text("Sounds")
+                    Text("Rainbow Sounds")
                 }
                 .environmentObject(audioManager)
                 .environmentObject(sessionManager)
@@ -26,7 +26,7 @@ struct ContentView: View {
             StoriesView()
                 .tabItem {
                     Image(systemName: "book.fill")
-                    Text("Stories")
+                    Text("Pride Stories")
                 }
                 .environmentObject(audioManager)
                 .environmentObject(sessionManager)
@@ -34,7 +34,7 @@ struct ContentView: View {
             MeditateView()
                 .tabItem {
                     Image(systemName: "brain.head.profile")
-                    Text("Meditate")
+                    Text("Authentic Self")
                 }
                 .environmentObject(audioManager)
                 .environmentObject(sessionManager)
@@ -42,11 +42,11 @@ struct ContentView: View {
             ProfileView()
                 .tabItem {
                     Image(systemName: "person.fill")
-                    Text("Profile")
+                    Text("Your Journey")
                 }
                 .environmentObject(sessionManager)
         }
-        .accentColor(.blue)
+        .accentColor(.purple)
         .onAppear {
             setupAudioSession()
         }

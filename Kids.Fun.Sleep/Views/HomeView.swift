@@ -31,7 +31,7 @@ struct HomeView: View {
                 }
                 .padding()
             }
-            .navigationTitle("Sleep")
+            .navigationTitle("Pride Sleep")
             .background(Color(.systemGroupedBackground))
         }
         .sheet(isPresented: $showingTimerPicker) {
@@ -43,17 +43,23 @@ struct HomeView: View {
     
     private var welcomeSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Good evening")
+            Text("Good evening, beautiful soul")
                 .font(.title2)
                 .fontWeight(.semibold)
             
-            Text("Ready for a peaceful night's sleep?")
+            Text("Ready for a peaceful night's sleep in your safe space?")
                 .font(.subheadline)
                 .foregroundColor(.secondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
-        .background(Color(.systemBackground))
+        .background(
+            LinearGradient(
+                gradient: Gradient(colors: [Color.purple.opacity(0.1), Color.blue.opacity(0.1)]),
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+        )
         .cornerRadius(12)
     }
     
@@ -179,7 +185,7 @@ struct HomeView: View {
                     value: "\(sessionManager.currentStreak)",
                     subtitle: "days",
                     icon: "flame.fill",
-                    color: .orange
+                    color: .red
                 )
                 
                 StatCard(
@@ -187,7 +193,7 @@ struct HomeView: View {
                     value: "\(sessionManager.totalSessions)",
                     subtitle: "completed",
                     icon: "checkmark.circle.fill",
-                    color: .green
+                    color: .purple
                 )
             }
         }

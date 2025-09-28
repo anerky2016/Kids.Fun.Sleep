@@ -14,7 +14,7 @@ struct ProfileView: View {
                         // Current Streak
                         HStack {
                             Image(systemName: "flame.fill")
-                                .foregroundColor(.orange)
+                                .foregroundColor(.red)
                                 .font(.title2)
                             
                             VStack(alignment: .leading) {
@@ -34,7 +34,7 @@ struct ProfileView: View {
                         // Total Sessions
                         HStack {
                             Image(systemName: "checkmark.circle.fill")
-                                .foregroundColor(.green)
+                                .foregroundColor(.purple)
                                 .font(.title2)
                             
                             VStack(alignment: .leading) {
@@ -153,7 +153,7 @@ struct ProfileView: View {
                     Text("Support")
                 }
             }
-            .navigationTitle("Profile")
+            .navigationTitle("Your Journey")
         }
     }
     
@@ -291,7 +291,7 @@ struct AboutView: View {
         List {
             Section {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Sleep App")
+                    Text("Pride Sleep App")
                         .font(.headline)
                     Text("Version 1.0.0")
                         .font(.subheadline)
@@ -302,7 +302,7 @@ struct AboutView: View {
             }
             
             Section {
-                Text("A modern, minimal sleep app designed to help you fall asleep faster and sleep more soundly.")
+                Text("A modern, inclusive sleep app designed to help LGBTQ+ individuals and allies fall asleep faster and sleep more soundly. Built with love, acceptance, and pride.")
             } header: {
                 Text("About")
             }

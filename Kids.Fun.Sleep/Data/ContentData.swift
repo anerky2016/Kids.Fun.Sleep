@@ -18,59 +18,59 @@ class ContentData: ObservableObject {
     private func loadSleepSounds() {
         sleepSounds = [
             SleepSound(
-                name: "Rain",
-                fileName: "rain",
+                name: "Rainbow Rain",
+                fileName: "rainbow_rain",
                 category: .nature,
-                description: "Gentle rain falling on leaves",
+                description: "Gentle rain with rainbow energy",
                 duration: nil
             ),
             SleepSound(
                 name: "Ocean Waves",
                 fileName: "ocean",
                 category: .nature,
-                description: "Calming ocean waves",
+                description: "Calming ocean waves for peaceful sleep",
                 duration: nil
             ),
             SleepSound(
-                name: "Fireplace",
-                fileName: "fireplace",
+                name: "Pride Fireplace",
+                fileName: "pride_fireplace",
                 category: .ambient,
-                description: "Crackling fireplace sounds",
+                description: "Warm, welcoming fireplace sounds",
                 duration: nil
             ),
             SleepSound(
                 name: "White Noise",
                 fileName: "white_noise",
                 category: .noise,
-                description: "Consistent white noise",
+                description: "Consistent white noise for focus",
                 duration: nil
             ),
             SleepSound(
                 name: "Pink Noise",
                 fileName: "pink_noise",
                 category: .noise,
-                description: "Soothing pink noise",
+                description: "Soothing pink noise for relaxation",
                 duration: nil
             ),
             SleepSound(
                 name: "Brown Noise",
                 fileName: "brown_noise",
                 category: .noise,
-                description: "Deep brown noise",
+                description: "Deep brown noise for deep sleep",
                 duration: nil
             ),
             SleepSound(
-                name: "Fan",
+                name: "Gentle Fan",
                 fileName: "fan",
                 category: .ambient,
-                description: "Gentle fan sounds",
+                description: "Gentle fan sounds for comfort",
                 duration: nil
             ),
             SleepSound(
-                name: "Forest",
-                fileName: "forest",
+                name: "Rainbow Forest",
+                fileName: "rainbow_forest",
                 category: .nature,
-                description: "Forest ambience with birds",
+                description: "Forest ambience with magical rainbow energy",
                 duration: nil
             )
         ]
@@ -79,44 +79,44 @@ class ContentData: ObservableObject {
     private func loadSleepStories() {
         sleepStories = [
             SleepStory(
-                title: "The Cozy Cabin",
-                fileName: "cozy_cabin",
-                narrator: "Sarah",
+                title: "The Rainbow Cabin",
+                fileName: "rainbow_cabin",
+                narrator: "Alex",
                 category: .cozy,
                 duration: 15 * 60, // 15 minutes
-                description: "A warm story about a peaceful cabin in the woods"
+                description: "A warm, welcoming story about a cabin where everyone belongs"
             ),
             SleepStory(
-                title: "Ocean Dreams",
-                fileName: "ocean_dreams",
-                narrator: "Michael",
+                title: "Ocean of Acceptance",
+                fileName: "ocean_acceptance",
+                narrator: "Jordan",
                 category: .nature,
                 duration: 20 * 60, // 20 minutes
-                description: "Drift away with gentle ocean waves"
+                description: "Drift away with gentle waves of love and acceptance"
             ),
             SleepStory(
-                title: "Starlight Journey",
-                fileName: "starlight_journey",
-                narrator: "Emma",
+                title: "Starlight Pride",
+                fileName: "starlight_pride",
+                narrator: "Taylor",
                 category: .scifi,
                 duration: 18 * 60, // 18 minutes
-                description: "A peaceful journey through the stars"
+                description: "A peaceful journey celebrating your authentic self"
             ),
             SleepStory(
-                title: "Mountain Retreat",
-                fileName: "mountain_retreat",
-                narrator: "David",
+                title: "Mountain Sanctuary",
+                fileName: "mountain_sanctuary",
+                narrator: "River",
                 category: .nature,
                 duration: 22 * 60, // 22 minutes
-                description: "Find peace in a mountain sanctuary"
+                description: "Find peace in a mountain sanctuary for all souls"
             ),
             SleepStory(
-                title: "Garden of Dreams",
-                fileName: "garden_dreams",
-                narrator: "Lisa",
+                title: "Garden of Love",
+                fileName: "garden_love",
+                narrator: "Sage",
                 category: .fantasy,
                 duration: 16 * 60, // 16 minutes
-                description: "A magical garden where dreams bloom"
+                description: "A magical garden where love grows in all forms"
             )
         ]
     }
@@ -124,46 +124,46 @@ class ContentData: ObservableObject {
     private func loadMeditations() {
         meditations = [
             Meditation(
-                title: "Deep Breathing",
-                fileName: "deep_breathing",
+                title: "Pride Breathing",
+                fileName: "pride_breathing",
                 theme: .breathing,
                 duration: 3 * 60, // 3 minutes
-                description: "Simple breathing exercise to calm your mind"
+                description: "Breathe in love, breathe out acceptance - a pride-centered breathing exercise"
             ),
             Meditation(
-                title: "Body Scan",
-                fileName: "body_scan",
+                title: "Authentic Self Body Scan",
+                fileName: "authentic_body_scan",
                 theme: .bodyScan,
                 duration: 5 * 60, // 5 minutes
-                description: "Progressive relaxation through body awareness"
+                description: "Progressive relaxation celebrating your authentic self"
             ),
             Meditation(
-                title: "Gratitude Practice",
-                fileName: "gratitude",
+                title: "LGBTQ+ Gratitude Practice",
+                fileName: "lgbtq_gratitude",
                 theme: .gratitude,
                 duration: 3 * 60, // 3 minutes
-                description: "Reflect on the positive moments of your day"
+                description: "Reflect on the love, acceptance, and community in your life"
             ),
             Meditation(
-                title: "Evening Relaxation",
-                fileName: "evening_relaxation",
+                title: "Safe Space Relaxation",
+                fileName: "safe_space_relaxation",
                 theme: .relaxation,
                 duration: 7 * 60, // 7 minutes
-                description: "Complete relaxation to prepare for sleep"
+                description: "Complete relaxation in your safe, accepting space"
             ),
             Meditation(
-                title: "4-7-8 Breathing",
-                fileName: "breathing_478",
+                title: "Rainbow Breathing (4-7-8)",
+                fileName: "rainbow_breathing_478",
                 theme: .breathing,
                 duration: 5 * 60, // 5 minutes
-                description: "The 4-7-8 breathing technique for deep sleep"
+                description: "The 4-7-8 breathing technique with pride energy for deep sleep"
             ),
             Meditation(
-                title: "Progressive Muscle Relaxation",
-                fileName: "muscle_relaxation",
+                title: "Authentic Self Relaxation",
+                fileName: "authentic_self_relaxation",
                 theme: .relaxation,
                 duration: 7 * 60, // 7 minutes
-                description: "Release tension through progressive muscle relaxation"
+                description: "Release tension and embrace your authentic self through progressive relaxation"
             )
         ]
     }

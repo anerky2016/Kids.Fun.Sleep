@@ -1,6 +1,6 @@
-# Sleep App
+# Pride Sleep App
 
-A modern, minimal iOS sleep app designed to help users fall asleep faster and sleep more soundly. Built with SwiftUI and focused on offline-first functionality.
+A modern, inclusive iOS sleep app designed to help LGBTQ+ individuals and allies fall asleep faster and sleep more soundly. Built with SwiftUI and focused on offline-first functionality with pride-themed content and supportive messaging.
 
 ## Features
 
