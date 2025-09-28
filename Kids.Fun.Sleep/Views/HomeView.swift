@@ -18,8 +18,14 @@ struct HomeView: View {
                     // Positive Affirmation Banner
                     affirmationBanner
                     
+                    // Sleep Timer Card
+                    sleepTimerCard
+                    
                     // Quick Start Section
                     quickStartSection
+                    
+                    // Progress Section
+                    progressSection
                     
                     // Recently Played Section
                     if !sessionManager.recentSessions.isEmpty {
@@ -49,91 +55,148 @@ struct HomeView: View {
     private var welcomeSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Sleep Sounds")
-                .font(.largeTitle)
-                .fontWeight(.light)
+                .font(.system(size: 28, weight: .bold, design: .rounded))
                 .foregroundStyle(
                     LinearGradient(
                         colors: [
-                            Color(red: 0.8, green: 0.7, blue: 0.9), // Muted lavender
-                            Color(red: 0.9, green: 0.6, blue: 0.7), // Warm coral
-                            Color(red: 0.6, green: 0.8, blue: 0.8), // Soft teal
-                            Color(red: 0.9, green: 0.8, blue: 0.6), // Champagne gold
-                            Color(red: 0.9, green: 0.7, blue: 0.8)  // Dusty rose
+                            Color(hex: "#E8A9E6"), // Lavender
+                            Color(hex: "#FFCBA4"), // Coral
+                            Color(hex: "#A4E5E0"), // Teal
+                            Color(hex: "#C0C2FF")  // Soft Blue
                         ],
                         startPoint: .leading,
                         endPoint: .trailing
                     )
                 )
-                .shadow(color: .black.opacity(0.1), radius: 2, x: 0, y: 1)
+                .shadow(color: .black.opacity(0.3), radius: 1, x: 0, y: 1)
             
             Text("Sleep peacefully, love proudly.")
-                .font(.subheadline)
-                .foregroundColor(.secondary)
+                .font(.system(size: 14, weight: .regular))
+                .foregroundColor(Color(hex: "#B0B0B0"))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding()
-        .background(
-            RoundedRectangle(cornerRadius: 12)
-                .fill(.ultraThinMaterial)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 12)
-                        .stroke(
-                            LinearGradient(
-                                colors: [
-                                    Color(red: 0.8, green: 0.7, blue: 0.9).opacity(0.3),
-                                    Color(red: 0.9, green: 0.6, blue: 0.7).opacity(0.3),
-                                    Color(red: 0.6, green: 0.8, blue: 0.8).opacity(0.3)
-                                ],
-                                startPoint: .topLeading,
-                                endPoint: .bottomTrailing
-                            ),
-                            lineWidth: 1
-                        )
-                )
-        )
+        .padding(.horizontal, 20)
+        .padding(.vertical, 16)
     }
     
     // MARK: - Affirmation Banner
     
     private var affirmationBanner: some View {
-        VStack(spacing: 8) {
-            Text(getRandomAffirmation())
-                .font(.subheadline)
-                .fontWeight(.light)
-                .multilineTextAlignment(.center)
-                .foregroundStyle(
-                    LinearGradient(
-                        colors: [
-                            Color(red: 0.8, green: 0.7, blue: 0.9), // Muted lavender
-                            Color(red: 0.9, green: 0.6, blue: 0.7), // Warm coral
-                            Color(red: 0.6, green: 0.8, blue: 0.8)  // Soft teal
-                        ],
-                        startPoint: .leading,
-                        endPoint: .trailing
-                    )
+        Text("Sleep in your truth.")
+            .font(.system(size: 16, weight: .medium))
+            .multilineTextAlignment(.center)
+            .foregroundStyle(
+                LinearGradient(
+                    colors: [
+                        Color(hex: "#E8A9E6"), // Lavender
+                        Color(hex: "#FFCBA4"), // Coral
+                        Color(hex: "#A4E5E0"), // Teal
+                        Color(hex: "#C0C2FF")  // Soft Blue
+                    ],
+                    startPoint: .leading,
+                    endPoint: .trailing
                 )
-        }
-        .frame(maxWidth: .infinity)
-        .padding()
-        .background(
-            RoundedRectangle(cornerRadius: 12)
-                .fill(.ultraThinMaterial)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 12)
-                        .stroke(
-                            LinearGradient(
-                                colors: [
-                                    Color(red: 0.8, green: 0.7, blue: 0.9).opacity(0.2),
-                                    Color(red: 0.9, green: 0.6, blue: 0.7).opacity(0.2),
-                                    Color(red: 0.6, green: 0.8, blue: 0.8).opacity(0.2)
-                                ],
-                                startPoint: .topLeading,
-                                endPoint: .bottomTrailing
-                            ),
-                            lineWidth: 1
+            )
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 16)
+    }
+    
+    // MARK: - Sleep Timer Card
+    
+    private var sleepTimerCard: some View {
+        Button(action: {
+            // TODO: Implement sleep timer functionality
+        }) {
+            HStack(spacing: 16) {
+                Image(systemName: "clock")
+                    .font(.system(size: 24, weight: .medium))
+                    .foregroundStyle(
+                        LinearGradient(
+                            colors: [
+                                Color(hex: "#E8A9E6"), // Lavender
+                                Color(hex: "#FFCBA4"), // Coral
+                                Color(hex: "#A4E5E0"), // Teal
+                                Color(hex: "#C0C2FF")  // Soft Blue
+                            ],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
                         )
+                    )
+                
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Set Sleep Timer")
+                        .font(.system(size: 16, weight: .medium))
+                        .foregroundColor(.white)
+                    
+                    Text("30 minutes")
+                        .font(.system(size: 14, weight: .regular))
+                        .foregroundColor(Color(hex: "#A0A0A0"))
+                }
+                
+                Spacer()
+                
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 14, weight: .medium))
+                    .foregroundColor(Color(hex: "#A0A0A0"))
+            }
+            .frame(maxWidth: .infinity)
+            .frame(height: 70)
+            .padding(.horizontal, 20)
+            .background(
+                RoundedRectangle(cornerRadius: 16)
+                    .fill(Color(hex: "#1A1C2C"))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 16)
+                            .stroke(
+                                LinearGradient(
+                                    colors: [
+                                        Color(hex: "#E8A9E6").opacity(0.5),
+                                        Color(hex: "#FFCBA4").opacity(0.5),
+                                        Color(hex: "#A4E5E0").opacity(0.5),
+                                        Color(hex: "#C0C2FF").opacity(0.5)
+                                    ],
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                ),
+                                lineWidth: 1
+                            )
+                    )
+                    .shadow(color: .black.opacity(0.2), radius: 2, x: 0, y: 1)
+            )
+        }
+        .buttonStyle(PlainButtonStyle())
+        .padding(.horizontal, 20)
+    }
+    
+    // MARK: - Progress Section
+    
+    private var progressSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Your Progress")
+                .font(.system(size: 18, weight: .semibold))
+                .foregroundColor(.white)
+                .padding(.horizontal, 20)
+            
+            HStack(spacing: 12) {
+                // Current Streak Card
+                ProgressCard(
+                    icon: "flame.fill",
+                    value: "\(sessionManager.currentStreak)",
+                    label: "Day Streak",
+                    gradientColors: [Color(hex: "#FFCBA4"), Color(hex: "#E6A5A5")] // Coral to Dusty Rose
                 )
-        )
+                
+                // Total Sessions Card
+                ProgressCard(
+                    icon: "checkmark.circle.fill",
+                    value: "\(sessionManager.totalSessions)",
+                    label: "Total Sessions",
+                    gradientColors: [Color(hex: "#A4E5E0"), Color(hex: "#C0C2FF")] // Teal to Soft Blue
+                )
+            }
+            .padding(.horizontal, 20)
+        }
     }
     
     // MARK: - Quick Start Section
@@ -141,8 +204,9 @@ struct HomeView: View {
     private var quickStartSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Quick Start")
-                .font(.headline)
-                .fontWeight(.semibold)
+                .font(.system(size: 18, weight: .semibold))
+                .foregroundColor(.white)
+                .padding(.horizontal, 20)
             
             if let lastSession = sessionManager.getLastSession() {
                 Button(action: {
@@ -179,9 +243,10 @@ struct HomeView: View {
             // Popular sounds grid
             LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 2), spacing: 12) {
                 ForEach(Array(contentData.sleepSounds.prefix(4)), id: \.id) { sound in
-                    SoundCard(sound: sound)
+                    QuickStartCard(sound: sound)
                 }
             }
+            .padding(.horizontal, 20)
         }
     }
     
@@ -575,6 +640,169 @@ struct RainbowRippleEffect: View {
     }
 }
 
+// MARK: - Color Extension
+
+extension Color {
+    init(hex: String) {
+        let hex = hex.trimmingCharacters(in: CharacterSet.alphanumerics.inverted)
+        var int: UInt64 = 0
+        Scanner(string: hex).scanHexInt64(&int)
+        let a, r, g, b: UInt64
+        switch hex.count {
+        case 3: // RGB (12-bit)
+            (a, r, g, b) = (255, (int >> 8) * 17, (int >> 4 & 0xF) * 17, (int & 0xF) * 17)
+        case 6: // RGB (24-bit)
+            (a, r, g, b) = (255, int >> 16, int >> 8 & 0xFF, int & 0xFF)
+        case 8: // ARGB (32-bit)
+            (a, r, g, b) = (int >> 24, int >> 16 & 0xFF, int >> 8 & 0xFF, int & 0xFF)
+        default:
+            (a, r, g, b) = (1, 1, 1, 0)
+        }
+
+        self.init(
+            .sRGB,
+            red: Double(r) / 255,
+            green: Double(g) / 255,
+            blue:  Double(b) / 255,
+            opacity: Double(a) / 255
+        )
+    }
+}
+
+// MARK: - Progress Card
+
+struct ProgressCard: View {
+    let icon: String
+    let value: String
+    let label: String
+    let gradientColors: [Color]
+    
+    var body: some View {
+        VStack(spacing: 8) {
+            Image(systemName: icon)
+                .font(.system(size: 24, weight: .medium))
+                .foregroundStyle(
+                    LinearGradient(
+                        colors: gradientColors,
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+            
+            Text(value)
+                .font(.system(size: 28, weight: .bold))
+                .foregroundColor(.white)
+            
+            Text(label)
+                .font(.system(size: 12, weight: .regular))
+                .foregroundColor(Color(hex: "#A0A0A0"))
+        }
+        .frame(width: 165, height: 100)
+        .background(
+            RoundedRectangle(cornerRadius: 16)
+                .fill(Color(hex: "#1A1C2C"))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 16)
+                        .stroke(
+                            LinearGradient(
+                                colors: gradientColors.map { $0.opacity(0.5) },
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            ),
+                            lineWidth: 1
+                        )
+                )
+                .shadow(color: .black.opacity(0.2), radius: 2, x: 0, y: 1)
+        )
+    }
+}
+
+// MARK: - Quick Start Card
+
+struct QuickStartCard: View {
+    let sound: SleepSound
+    @EnvironmentObject var audioManager: AudioManager
+    @State private var isPressed = false
+    
+    var body: some View {
+        Button(action: {
+            audioManager.play(.sound(sound))
+        }) {
+            VStack(spacing: 8) {
+                Image(systemName: getSoundIcon(sound.category))
+                    .font(.system(size: 24, weight: .medium))
+                    .foregroundStyle(
+                        LinearGradient(
+                            colors: getCategoryGradientColors(sound.category),
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                
+                Text(sound.name)
+                    .font(.system(size: 16, weight: .medium))
+                    .foregroundColor(.white)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
+            }
+            .frame(width: 160, height: 100)
+            .background(
+                RoundedRectangle(cornerRadius: 16)
+                    .fill(Color(hex: "#1A1C2C"))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 16)
+                            .stroke(
+                                LinearGradient(
+                                    colors: getCategoryGradientColors(sound.category).map { $0.opacity(0.5) },
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                ),
+                                lineWidth: 1
+                            )
+                    )
+                    .shadow(color: .black.opacity(0.2), radius: 2, x: 0, y: 1)
+            )
+            .scaleEffect(isPressed ? 0.95 : 1.0)
+            .shadow(
+                color: isPressed ? getCategoryGradientColors(sound.category).first?.opacity(0.3) ?? .clear : .clear,
+                radius: isPressed ? 8 : 0
+            )
+        }
+        .buttonStyle(PlainButtonStyle())
+        .onLongPressGesture(minimumDuration: 0, maximumDistance: .infinity, pressing: { pressing in
+            withAnimation(.easeInOut(duration: 0.1)) {
+                isPressed = pressing
+            }
+        }, perform: {})
+    }
+    
+    private func getSoundIcon(_ category: SleepSound.SoundCategory) -> String {
+        switch category {
+        case .nature:
+            return "leaf.fill"
+        case .ambient:
+            return "flame.fill"
+        case .noise:
+            return "waveform"
+        case .music:
+            return "music.note"
+        }
+    }
+    
+    private func getCategoryGradientColors(_ category: SleepSound.SoundCategory) -> [Color] {
+        switch category {
+        case .nature:
+            return [Color(hex: "#A4E5E0"), Color(hex: "#FFD9A0")] // Teal to Champagne
+        case .ambient:
+            return [Color(hex: "#E8A9E6"), Color(hex: "#A4E5E0")] // Lavender to Teal
+        case .noise:
+            return [Color(hex: "#FFCBA4"), Color(hex: "#E6A5A5")] // Coral to Dusty Rose
+        case .music:
+            return [Color(hex: "#FFD9A0"), Color(hex: "#FFCBA4")] // Champagne to Coral
+        }
+    }
+}
+
 // MARK: - Animated Rainbow Background
 
 struct AnimatedRainbowBackground: View {
@@ -582,18 +810,26 @@ struct AnimatedRainbowBackground: View {
     
     var body: some View {
         ZStack {
-            // Deep midnight blue base
-            Color(red: 0.05, green: 0.1, blue: 0.2)
-                .ignoresSafeArea()
-            
-            // Subtle pride shimmer overlay
+            // Primary background gradient
             LinearGradient(
                 colors: [
-                    Color(red: 0.8, green: 0.7, blue: 0.9).opacity(0.1), // Muted lavender
-                    Color(red: 0.9, green: 0.6, blue: 0.7).opacity(0.1), // Warm coral
-                    Color(red: 0.6, green: 0.8, blue: 0.8).opacity(0.1), // Soft teal
-                    Color(red: 0.9, green: 0.8, blue: 0.6).opacity(0.1), // Champagne gold
-                    Color(red: 0.9, green: 0.7, blue: 0.8).opacity(0.1)  // Dusty rose
+                    Color(hex: "#0D0E1A"), // Top
+                    Color(hex: "#1A1C2C")  // Bottom
+                ],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+            .ignoresSafeArea()
+            
+            // Subtle rainbow shimmer overlay
+            LinearGradient(
+                colors: [
+                    Color(hex: "#E8A9E6").opacity(0.05), // Lavender
+                    Color(hex: "#FFCBA4").opacity(0.05), // Coral
+                    Color(hex: "#A4E5E0").opacity(0.05), // Teal
+                    Color(hex: "#C0C2FF").opacity(0.05), // Soft Blue
+                    Color(hex: "#FFD9A0").opacity(0.05), // Champagne Gold
+                    Color(hex: "#E6A5A5").opacity(0.05)  // Dusty Rose
                 ],
                 startPoint: UnitPoint(x: 0 + animationOffset, y: 0),
                 endPoint: UnitPoint(x: 1 - animationOffset, y: 1)
@@ -602,10 +838,10 @@ struct AnimatedRainbowBackground: View {
         }
         .onAppear {
             withAnimation(
-                .linear(duration: 120)
+                .linear(duration: 30)
                 .repeatForever(autoreverses: true)
             ) {
-                animationOffset = 0.2
+                animationOffset = 0.1
             }
         }
     }
