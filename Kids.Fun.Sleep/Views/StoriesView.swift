@@ -123,7 +123,7 @@ struct StoryDetailCard: View {
                         .font(.title)
                         .foregroundStyle(
                             LinearGradient(
-                                colors: [.red, .orange, .yellow, .green, .blue, .purple],
+                                colors: getElegantCategoryColors(story.category),
                                 startPoint: .topLeading,
                                 endPoint: .bottomTrailing
                             )
@@ -139,7 +139,7 @@ struct StoryDetailCard: View {
                             RoundedRectangle(cornerRadius: 8)
                                 .fill(
                                     LinearGradient(
-                                        colors: [.red, .orange, .yellow, .green, .blue, .purple],
+                                        colors: getElegantCategoryColors(story.category).map { $0.opacity(0.2) },
                                         startPoint: .leading,
                                         endPoint: .trailing
                                     )
@@ -192,7 +192,7 @@ struct StoryDetailCard: View {
                         .font(.title2)
                         .foregroundStyle(
                             LinearGradient(
-                                colors: [.red, .orange, .yellow, .green, .blue, .purple],
+                                colors: getElegantCategoryColors(story.category),
                                 startPoint: .leading,
                                 endPoint: .trailing
                             )
@@ -213,7 +213,7 @@ struct StoryDetailCard: View {
                         RoundedRectangle(cornerRadius: 16)
                             .stroke(
                                 LinearGradient(
-                                    colors: [.red, .orange, .yellow, .green, .blue, .purple],
+                                    colors: getElegantCategoryColors(story.category).map { $0.opacity(0.3) },
                                     startPoint: .topLeading,
                                     endPoint: .bottomTrailing
                                 ),
@@ -241,6 +241,31 @@ struct StoryDetailCard: View {
     private func formatDuration(_ duration: TimeInterval) -> String {
         let minutes = Int(duration) / 60
         return "\(minutes) min"
+    }
+    
+    private func getElegantCategoryColors(_ category: SleepStory.StoryCategory) -> [Color] {
+        switch category {
+        case .cozy:
+            return [
+                Color(red: 0.9, green: 0.6, blue: 0.7), // Warm coral
+                Color(red: 0.9, green: 0.7, blue: 0.8)  // Dusty rose
+            ]
+        case .nature:
+            return [
+                Color(red: 0.6, green: 0.8, blue: 0.8), // Soft teal
+                Color(red: 0.9, green: 0.8, blue: 0.6)  // Champagne gold
+            ]
+        case .fantasy:
+            return [
+                Color(red: 0.8, green: 0.7, blue: 0.9), // Muted lavender
+                Color(red: 0.6, green: 0.8, blue: 0.8)  // Soft teal
+            ]
+        case .scifi:
+            return [
+                Color(red: 0.9, green: 0.8, blue: 0.6), // Champagne gold
+                Color(red: 0.9, green: 0.6, blue: 0.7)  // Warm coral
+            ]
+        }
     }
 }
 

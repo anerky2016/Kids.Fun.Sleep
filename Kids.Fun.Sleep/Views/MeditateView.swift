@@ -130,7 +130,7 @@ struct MeditationDetailCard: View {
                         .font(.title)
                         .foregroundStyle(
                             LinearGradient(
-                                colors: [.red, .orange, .yellow, .green, .blue, .purple],
+                                colors: getElegantCategoryColors(meditation.theme),
                                 startPoint: .topLeading,
                                 endPoint: .bottomTrailing
                             )
@@ -146,7 +146,7 @@ struct MeditationDetailCard: View {
                             RoundedRectangle(cornerRadius: 8)
                                 .fill(
                                     LinearGradient(
-                                        colors: [.red, .orange, .yellow, .green, .blue, .purple],
+                                        colors: getElegantCategoryColors(meditation.theme).map { $0.opacity(0.2) },
                                         startPoint: .leading,
                                         endPoint: .trailing
                                     )
@@ -189,7 +189,7 @@ struct MeditationDetailCard: View {
                         .font(.title2)
                         .foregroundStyle(
                             LinearGradient(
-                                colors: [.red, .orange, .yellow, .green, .blue, .purple],
+                                colors: getElegantCategoryColors(meditation.theme),
                                 startPoint: .leading,
                                 endPoint: .trailing
                             )
@@ -210,7 +210,7 @@ struct MeditationDetailCard: View {
                         RoundedRectangle(cornerRadius: 16)
                             .stroke(
                                 LinearGradient(
-                                    colors: [.red, .orange, .yellow, .green, .blue, .purple],
+                                    colors: getElegantCategoryColors(meditation.theme).map { $0.opacity(0.3) },
                                     startPoint: .topLeading,
                                     endPoint: .bottomTrailing
                                 ),
@@ -251,6 +251,31 @@ struct MeditationDetailCard: View {
     private func formatDuration(_ duration: TimeInterval) -> String {
         let minutes = Int(duration) / 60
         return "\(minutes) min"
+    }
+    
+    private func getElegantCategoryColors(_ theme: Meditation.MeditationTheme) -> [Color] {
+        switch theme {
+        case .breathing:
+            return [
+                Color(red: 0.6, green: 0.8, blue: 0.8), // Soft teal
+                Color(red: 0.9, green: 0.8, blue: 0.6)  // Champagne gold
+            ]
+        case .bodyScan:
+            return [
+                Color(red: 0.8, green: 0.7, blue: 0.9), // Muted lavender
+                Color(red: 0.6, green: 0.8, blue: 0.8)  // Soft teal
+            ]
+        case .gratitude:
+            return [
+                Color(red: 0.9, green: 0.6, blue: 0.7), // Warm coral
+                Color(red: 0.9, green: 0.7, blue: 0.8)  // Dusty rose
+            ]
+        case .relaxation:
+            return [
+                Color(red: 0.9, green: 0.8, blue: 0.6), // Champagne gold
+                Color(red: 0.9, green: 0.6, blue: 0.7)  // Warm coral
+            ]
+        }
     }
 }
 

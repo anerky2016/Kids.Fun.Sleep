@@ -7,193 +7,198 @@ struct ProfileView: View {
     
     var body: some View {
         NavigationView {
-            List {
-                // Stats Section
-                Section {
-                    VStack(spacing: 16) {
-                        // Current Streak
-                        HStack {
-                            Image(systemName: "flame.fill")
-                                .foregroundStyle(
-                                    LinearGradient(
-                                        colors: [.red, .orange, .yellow],
-                                        startPoint: .topLeading,
-                                        endPoint: .bottomTrailing
-                                    )
+            ScrollView {
+                VStack(spacing: 24) {
+                    // Header Section
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Your Journey")
+                            .font(.system(size: 28, weight: .bold, design: .rounded))
+                            .foregroundStyle(
+                                LinearGradient(
+                                    colors: [
+                                        Color(hex: "#E8A9E6"), // Lavender
+                                        Color(hex: "#FFCBA4"), // Coral
+                                        Color(hex: "#A4E5E0"), // Teal
+                                        Color(hex: "#C0C2FF")  // Soft Blue
+                                    ],
+                                    startPoint: .leading,
+                                    endPoint: .trailing
                                 )
-                                .font(.title2)
+                            )
+                            .shadow(color: .black.opacity(0.3), radius: 1, x: 0, y: 1)
+
+                        Text("Progress with pride.")
+                            .font(.system(size: 14, weight: .regular))
+                            .foregroundColor(Color(hex: "#B0B0B0"))
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 16)
+                    
+                    // Affirmation Banner
+                    Text("Sleep in your truth.")
+                        .font(.system(size: 16, weight: .medium))
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(
+                            LinearGradient(
+                                colors: [
+                                    Color(hex: "#E8A9E6"), // Lavender
+                                    Color(hex: "#FFCBA4"), // Coral
+                                    Color(hex: "#A4E5E0"), // Teal
+                                    Color(hex: "#C0C2FF")  // Soft Blue
+                                ],
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            )
+                        )
+                        .frame(maxWidth: .infinity)
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 16)
+                    
+                    // Your Progress Section
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("Your Progress")
+                            .font(.system(size: 18, weight: .semibold))
+                            .foregroundColor(.white)
+                            .padding(.horizontal, 20)
+                        
+                        // Progress Cards
+                        VStack(spacing: 12) {
+                            // Current Streak Card
+                            ProfileProgressCard(
+                                icon: "flame.fill",
+                                value: "\(sessionManager.currentStreak)",
+                                label: "Day Streak",
+                                gradientColors: [Color(hex: "#FF6B6B"), Color(hex: "#FF8E53")]
+                            )
                             
-                            VStack(alignment: .leading) {
-                                Text("\(sessionManager.currentStreak)")
-                                    .font(.title)
-                                    .fontWeight(.bold)
-                                    .foregroundStyle(
-                                        LinearGradient(
-                                            colors: [.red, .orange, .yellow],
-                                            startPoint: .leading,
-                                            endPoint: .trailing
-                                        )
-                                    )
-                                Text("Day Streak")
-                                    .font(.caption)
-                                    .foregroundColor(.secondary)
+                            // Total Sessions Card
+                            ProfileProgressCard(
+                                icon: "checkmark.circle.fill",
+                                value: "\(sessionManager.totalSessions)",
+                                label: "Total Sessions",
+                                gradientColors: [Color(hex: "#A4E5E0"), Color(hex: "#E8A9E6")]
+                            )
+                            
+                            // Average Duration Card
+                            ProfileProgressCard(
+                                icon: "clock.fill",
+                                value: formatDuration(sessionManager.averageSessionDuration),
+                                label: "Avg. Duration",
+                                gradientColors: [Color(hex: "#FF6B9D"), Color(hex: "#E8A9E6")]
+                            )
+                        }
+                        .padding(.horizontal, 20)
+                    }
+                    
+                    // Settings Section
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("Settings")
+                            .font(.system(size: 18, weight: .semibold))
+                            .foregroundColor(.white)
+                            .padding(.horizontal, 20)
+                        
+                        VStack(spacing: 12) {
+                            SettingsCard(
+                                icon: "bell.fill",
+                                title: "Sleep Reminders",
+                                gradientColors: [Color(hex: "#E8A9E6"), Color(hex: "#FF6B9D")]
+                            ) {
+                                ReminderSettingsView()
                             }
                             
-                            Spacer()
-                        }
-                        
-                        Divider()
-                        
-                        // Total Sessions
-                        HStack {
-                            Image(systemName: "checkmark.circle.fill")
-                                .foregroundStyle(
-                                    LinearGradient(
-                                        colors: [.purple, .pink, .blue],
-                                        startPoint: .topLeading,
-                                        endPoint: .bottomTrailing
-                                    )
-                                )
-                                .font(.title2)
-                            
-                            VStack(alignment: .leading) {
-                                Text("\(sessionManager.totalSessions)")
-                                    .font(.title)
-                                    .fontWeight(.bold)
-                                    .foregroundStyle(
-                                        LinearGradient(
-                                            colors: [.purple, .pink, .blue],
-                                            startPoint: .leading,
-                                            endPoint: .trailing
-                                        )
-                                    )
-                                Text("Total Sessions")
-                                    .font(.caption)
-                                    .foregroundColor(.secondary)
+                            SettingsCard(
+                                icon: "timer",
+                                title: "Timer Settings",
+                                gradientColors: [Color(hex: "#A4E5E0"), Color(hex: "#C0C2FF")]
+                            ) {
+                                TimerSettingsView()
                             }
                             
-                            Spacer()
+                            SettingsCard(
+                                icon: "speaker.wave.2.fill",
+                                title: "Audio Settings",
+                                gradientColors: [Color(hex: "#FFCBA4"), Color(hex: "#FF6B9D")]
+                            ) {
+                                AudioSettingsView()
+                            }
                         }
+                        .padding(.horizontal, 20)
+                    }
+                    
+                    // Content Section
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("Content")
+                            .font(.system(size: 18, weight: .semibold))
+                            .foregroundColor(.white)
+                            .padding(.horizontal, 20)
                         
-                        Divider()
-                        
-                        // Average Duration
-                        HStack {
-                            Image(systemName: "clock.fill")
-                                .foregroundStyle(
-                                    LinearGradient(
-                                        colors: [.green, .blue, .purple],
-                                        startPoint: .topLeading,
-                                        endPoint: .bottomTrailing
-                                    )
-                                )
-                                .font(.title2)
-                            
-                            VStack(alignment: .leading) {
-                                Text(formatDuration(sessionManager.averageSessionDuration))
-                                    .font(.title)
-                                    .fontWeight(.bold)
-                                    .foregroundStyle(
-                                        LinearGradient(
-                                            colors: [.green, .blue, .purple],
-                                            startPoint: .leading,
-                                            endPoint: .trailing
-                                        )
-                                    )
-                                Text("Avg. Duration")
-                                    .font(.caption)
-                                    .foregroundColor(.secondary)
+                        VStack(spacing: 12) {
+                            SettingsCard(
+                                icon: "arrow.down.circle.fill",
+                                title: "Downloads",
+                                gradientColors: [Color(hex: "#A4E5E0"), Color(hex: "#C0C2FF")]
+                            ) {
+                                DownloadsView()
                             }
                             
-                            Spacer()
+                            SettingsCard(
+                                icon: "heart.fill",
+                                title: "Favorites",
+                                gradientColors: [Color(hex: "#FF6B9D"), Color(hex: "#E6A5A5")]
+                            ) {
+                                FavoritesView()
+                            }
                         }
+                        .padding(.horizontal, 20)
                     }
-                    .padding()
-                } header: {
-                    Text("Your Progress")
+                    
+                    // Support Section
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("Support")
+                            .font(.system(size: 18, weight: .semibold))
+                            .foregroundColor(.white)
+                            .padding(.horizontal, 20)
+                        
+                        VStack(spacing: 12) {
+                            SettingsCard(
+                                icon: "info.circle.fill",
+                                title: "About",
+                                gradientColors: [Color(hex: "#E8A9E6"), Color(hex: "#A4E5E0")]
+                            ) {
+                                AboutView()
+                            }
+                            
+                            SettingsCard(
+                                icon: "questionmark.circle.fill",
+                                title: "Help & Support",
+                                gradientColors: [Color(hex: "#A4E5E0"), Color(hex: "#FF6B9D")]
+                            ) {
+                                HelpView()
+                            }
+                            
+                            SettingsCard(
+                                icon: "lock.fill",
+                                title: "Privacy Policy",
+                                gradientColors: [Color(hex: "#C0C2FF"), Color(hex: "#A4E5E0")]
+                            ) {
+                                PrivacyView()
+                            }
+                        }
+                        .padding(.horizontal, 20)
+                    }
                 }
-                
-                // Settings Section
-                Section {
-                    NavigationLink(destination: ReminderSettingsView()) {
-                        HStack {
-                            Image(systemName: "bell.fill")
-                                .foregroundColor(.blue)
-                            Text("Sleep Reminders")
-                        }
-                    }
-                    
-                    NavigationLink(destination: TimerSettingsView()) {
-                        HStack {
-                            Image(systemName: "timer")
-                                .foregroundColor(.blue)
-                            Text("Timer Settings")
-                        }
-                    }
-                    
-                    NavigationLink(destination: AudioSettingsView()) {
-                        HStack {
-                            Image(systemName: "speaker.wave.2.fill")
-                                .foregroundColor(.blue)
-                            Text("Audio Settings")
-                        }
-                    }
-                } header: {
-                    Text("Settings")
-                }
-                
-                // Content Section
-                Section {
-                    NavigationLink(destination: DownloadsView()) {
-                        HStack {
-                            Image(systemName: "arrow.down.circle.fill")
-                                .foregroundColor(.green)
-                            Text("Downloads")
-                        }
-                    }
-                    
-                    NavigationLink(destination: FavoritesView()) {
-                        HStack {
-                            Image(systemName: "heart.fill")
-                                .foregroundColor(.red)
-                            Text("Favorites")
-                        }
-                    }
-                } header: {
-                    Text("Content")
-                }
-                
-                // Support Section
-                Section {
-                    NavigationLink(destination: AboutView()) {
-                        HStack {
-                            Image(systemName: "info.circle.fill")
-                                .foregroundColor(.blue)
-                            Text("About")
-                        }
-                    }
-                    
-                    NavigationLink(destination: HelpView()) {
-                        HStack {
-                            Image(systemName: "questionmark.circle.fill")
-                                .foregroundColor(.blue)
-                            Text("Help & Support")
-                        }
-                    }
-                    
-                    NavigationLink(destination: PrivacyView()) {
-                        HStack {
-                            Image(systemName: "lock.fill")
-                                .foregroundColor(.blue)
-                            Text("Privacy Policy")
-                        }
-                    }
-                } header: {
-                    Text("Support")
-                }
+                .padding(.bottom, 20)
             }
-            .navigationTitle("Your Journey")
-            .background(AnimatedRainbowBackground())
+            .navigationTitle("")
+            .navigationBarTitleDisplayMode(.inline)
+            .background(
+                LinearGradient(
+                    colors: [Color(hex: "#0D0E1A"), Color(hex: "#1A1C2C")],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+            )
         }
     }
     
@@ -201,6 +206,108 @@ struct ProfileView: View {
         let minutes = Int(duration) / 60
         let seconds = Int(duration) % 60
         return String(format: "%d:%02d", minutes, seconds)
+    }
+}
+
+// MARK: - Custom Card Components
+
+struct ProfileProgressCard: View {
+    let icon: String
+    let value: String
+    let label: String
+    let gradientColors: [Color]
+    
+    var body: some View {
+        HStack(spacing: 16) {
+            Image(systemName: icon)
+                .font(.system(size: 24, weight: .medium))
+                .foregroundStyle(
+                    LinearGradient(
+                        colors: gradientColors,
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+            
+            VStack(alignment: .leading, spacing: 4) {
+                Text(value)
+                    .font(.system(size: 28, weight: .bold))
+                    .foregroundColor(.white)
+                Text(label)
+                    .font(.system(size: 14, weight: .regular))
+                    .foregroundColor(Color(hex: "#A0A0A0"))
+            }
+            
+            Spacer()
+        }
+        .padding(20)
+        .background(
+            RoundedRectangle(cornerRadius: 16)
+                .fill(.ultraThinMaterial)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 16)
+                        .stroke(
+                            LinearGradient(
+                                colors: gradientColors.map { $0.opacity(0.3) },
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            ),
+                            lineWidth: 1
+                        )
+                )
+        )
+        .shadow(color: .black.opacity(0.05), radius: 2, x: 0, y: 1)
+    }
+}
+
+struct SettingsCard<Destination: View>: View {
+    let icon: String
+    let title: String
+    let gradientColors: [Color]
+    let destination: () -> Destination
+    
+    var body: some View {
+        NavigationLink(destination: destination()) {
+            HStack(spacing: 16) {
+                Image(systemName: icon)
+                    .font(.system(size: 24, weight: .medium))
+                    .foregroundStyle(
+                        LinearGradient(
+                            colors: gradientColors,
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                
+                Text(title)
+                    .font(.system(size: 16, weight: .medium))
+                    .foregroundColor(.white)
+                
+                Spacer()
+                
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 14, weight: .medium))
+                    .foregroundColor(Color(hex: "#808080"))
+            }
+            .padding(20)
+            .background(
+                RoundedRectangle(cornerRadius: 16)
+                    .fill(.ultraThinMaterial)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 16)
+                            .stroke(
+                                LinearGradient(
+                                    colors: gradientColors.map { $0.opacity(0.3) },
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                ),
+                                lineWidth: 1
+                            )
+                    )
+            )
+            .shadow(color: .black.opacity(0.05), radius: 2, x: 0, y: 1)
+        }
+        .buttonStyle(PlainButtonStyle())
     }
 }
 
