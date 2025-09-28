@@ -14,13 +14,26 @@ struct ProfileView: View {
                         // Current Streak
                         HStack {
                             Image(systemName: "flame.fill")
-                                .foregroundColor(.red)
+                                .foregroundStyle(
+                                    LinearGradient(
+                                        colors: [.red, .orange, .yellow],
+                                        startPoint: .topLeading,
+                                        endPoint: .bottomTrailing
+                                    )
+                                )
                                 .font(.title2)
                             
                             VStack(alignment: .leading) {
                                 Text("\(sessionManager.currentStreak)")
                                     .font(.title)
                                     .fontWeight(.bold)
+                                    .foregroundStyle(
+                                        LinearGradient(
+                                            colors: [.red, .orange, .yellow],
+                                            startPoint: .leading,
+                                            endPoint: .trailing
+                                        )
+                                    )
                                 Text("Day Streak")
                                     .font(.caption)
                                     .foregroundColor(.secondary)
@@ -34,13 +47,26 @@ struct ProfileView: View {
                         // Total Sessions
                         HStack {
                             Image(systemName: "checkmark.circle.fill")
-                                .foregroundColor(.purple)
+                                .foregroundStyle(
+                                    LinearGradient(
+                                        colors: [.purple, .pink, .blue],
+                                        startPoint: .topLeading,
+                                        endPoint: .bottomTrailing
+                                    )
+                                )
                                 .font(.title2)
                             
                             VStack(alignment: .leading) {
                                 Text("\(sessionManager.totalSessions)")
                                     .font(.title)
                                     .fontWeight(.bold)
+                                    .foregroundStyle(
+                                        LinearGradient(
+                                            colors: [.purple, .pink, .blue],
+                                            startPoint: .leading,
+                                            endPoint: .trailing
+                                        )
+                                    )
                                 Text("Total Sessions")
                                     .font(.caption)
                                     .foregroundColor(.secondary)
@@ -54,13 +80,26 @@ struct ProfileView: View {
                         // Average Duration
                         HStack {
                             Image(systemName: "clock.fill")
-                                .foregroundColor(.blue)
+                                .foregroundStyle(
+                                    LinearGradient(
+                                        colors: [.green, .blue, .purple],
+                                        startPoint: .topLeading,
+                                        endPoint: .bottomTrailing
+                                    )
+                                )
                                 .font(.title2)
                             
                             VStack(alignment: .leading) {
                                 Text(formatDuration(sessionManager.averageSessionDuration))
                                     .font(.title)
                                     .fontWeight(.bold)
+                                    .foregroundStyle(
+                                        LinearGradient(
+                                            colors: [.green, .blue, .purple],
+                                            startPoint: .leading,
+                                            endPoint: .trailing
+                                        )
+                                    )
                                 Text("Avg. Duration")
                                     .font(.caption)
                                     .foregroundColor(.secondary)
@@ -154,6 +193,7 @@ struct ProfileView: View {
                 }
             }
             .navigationTitle("Your Journey")
+            .background(AnimatedRainbowBackground())
         }
     }
     

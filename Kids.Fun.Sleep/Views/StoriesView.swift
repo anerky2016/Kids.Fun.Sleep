@@ -101,8 +101,8 @@ struct StoriesView: View {
                     .padding()
                 }
             }
-            .navigationTitle("Sleep Stories")
-            .background(Color(.systemGroupedBackground))
+            .navigationTitle("Pride Stories")
+            .background(AnimatedRainbowBackground())
         }
     }
 }
@@ -121,7 +121,13 @@ struct StoryDetailCard: View {
                 HStack {
                     Image(systemName: "book.fill")
                         .font(.title)
-                        .foregroundColor(.blue)
+                        .foregroundStyle(
+                            LinearGradient(
+                                colors: [.red, .orange, .yellow, .green, .blue, .purple],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                        )
                     
                     Spacer()
                     
@@ -129,9 +135,17 @@ struct StoryDetailCard: View {
                         .font(.caption)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 4)
-                        .background(Color.blue.opacity(0.1))
-                        .foregroundColor(.blue)
-                        .cornerRadius(8)
+                        .background(
+                            RoundedRectangle(cornerRadius: 8)
+                                .fill(
+                                    LinearGradient(
+                                        colors: [.red, .orange, .yellow, .green, .blue, .purple],
+                                        startPoint: .leading,
+                                        endPoint: .trailing
+                                    )
+                                )
+                        )
+                        .foregroundColor(.white)
                 }
                 
                 // Title and Description
@@ -176,9 +190,15 @@ struct StoryDetailCard: View {
                 HStack {
                     Image(systemName: audioManager.isPlaying ? "pause.circle.fill" : "play.circle.fill")
                         .font(.title2)
-                        .foregroundColor(.blue)
+                        .foregroundStyle(
+                            LinearGradient(
+                                colors: [.red, .orange, .yellow, .green, .blue, .purple],
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            )
+                        )
                     
-                    Text(audioManager.isPlaying ? "Playing" : "Start Story")
+                    Text(audioManager.isPlaying ? "Playing" : "Start Pride Story")
                         .font(.subheadline)
                         .fontWeight(.medium)
                     
@@ -186,8 +206,21 @@ struct StoryDetailCard: View {
                 }
             }
             .padding()
-            .background(Color(.systemBackground))
-            .cornerRadius(16)
+            .background(
+                RoundedRectangle(cornerRadius: 16)
+                    .fill(.ultraThinMaterial)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 16)
+                            .stroke(
+                                LinearGradient(
+                                    colors: [.red, .orange, .yellow, .green, .blue, .purple],
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                ),
+                                lineWidth: 1
+                            )
+                    )
+            )
             .shadow(color: .black.opacity(0.05), radius: 2, x: 0, y: 1)
         }
         .buttonStyle(PlainButtonStyle())

@@ -108,8 +108,8 @@ struct MeditateView: View {
                     .padding()
                 }
             }
-            .navigationTitle("Meditate")
-            .background(Color(.systemGroupedBackground))
+            .navigationTitle("Authentic Self")
+            .background(AnimatedRainbowBackground())
         }
     }
 }
@@ -128,7 +128,13 @@ struct MeditationDetailCard: View {
                 HStack {
                     Image(systemName: getMeditationIcon(meditation.theme))
                         .font(.title)
-                        .foregroundColor(.blue)
+                        .foregroundStyle(
+                            LinearGradient(
+                                colors: [.red, .orange, .yellow, .green, .blue, .purple],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                        )
                     
                     Spacer()
                     
@@ -136,9 +142,17 @@ struct MeditationDetailCard: View {
                         .font(.caption)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 4)
-                        .background(Color.blue.opacity(0.1))
-                        .foregroundColor(.blue)
-                        .cornerRadius(8)
+                        .background(
+                            RoundedRectangle(cornerRadius: 8)
+                                .fill(
+                                    LinearGradient(
+                                        colors: [.red, .orange, .yellow, .green, .blue, .purple],
+                                        startPoint: .leading,
+                                        endPoint: .trailing
+                                    )
+                                )
+                        )
+                        .foregroundColor(.white)
                 }
                 
                 // Title and Description
@@ -173,9 +187,15 @@ struct MeditationDetailCard: View {
                 HStack {
                     Image(systemName: audioManager.isPlaying ? "pause.circle.fill" : "play.circle.fill")
                         .font(.title2)
-                        .foregroundColor(.blue)
+                        .foregroundStyle(
+                            LinearGradient(
+                                colors: [.red, .orange, .yellow, .green, .blue, .purple],
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            )
+                        )
                     
-                    Text(audioManager.isPlaying ? "Playing" : "Start Meditation")
+                    Text(audioManager.isPlaying ? "Playing" : "Start Authentic Self")
                         .font(.subheadline)
                         .fontWeight(.medium)
                     
@@ -183,8 +203,21 @@ struct MeditationDetailCard: View {
                 }
             }
             .padding()
-            .background(Color(.systemBackground))
-            .cornerRadius(16)
+            .background(
+                RoundedRectangle(cornerRadius: 16)
+                    .fill(.ultraThinMaterial)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 16)
+                            .stroke(
+                                LinearGradient(
+                                    colors: [.red, .orange, .yellow, .green, .blue, .purple],
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                ),
+                                lineWidth: 1
+                            )
+                    )
+            )
             .shadow(color: .black.opacity(0.05), radius: 2, x: 0, y: 1)
         }
         .buttonStyle(PlainButtonStyle())
