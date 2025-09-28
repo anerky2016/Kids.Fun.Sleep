@@ -1,21 +1,64 @@
-//
-//  ContentView.swift
-//  Kids.Fun.Sleep
-//
-//  Created by Di Zhang on 9/27/25.
-//
-
 import SwiftUI
+import AVFoundation
 
 struct ContentView: View {
+    @StateObject private var audioManager = AudioManager()
+    @StateObject private var sessionManager = SessionManager()
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            HomeView()
+                .tabItem {
+                    Image(systemName: "house.fill")
+                    Text("Home")
+                }
+                .environmentObject(audioManager)
+                .environmentObject(sessionManager)
+            
+            SoundsView()
+                .tabItem {
+                    Image(systemName: "waveform")
+                    Text("Sounds")
+                }
+                .environmentObject(audioManager)
+                .environmentObject(sessionManager)
+            
+            StoriesView()
+                .tabItem {
+                    Image(systemName: "book.fill")
+                    Text("Stories")
+                }
+                .environmentObject(audioManager)
+                .environmentObject(sessionManager)
+            
+            MeditateView()
+                .tabItem {
+                    Image(systemName: "brain.head.profile")
+                    Text("Meditate")
+                }
+                .environmentObject(audioManager)
+                .environmentObject(sessionManager)
+            
+            ProfileView()
+                .tabItem {
+                    Image(systemName: "person.fill")
+                    Text("Profile")
+                }
+                .environmentObject(sessionManager)
         }
-        .padding()
+        .accentColor(.blue)
+        .onAppear {
+            setupAudioSession()
+        }
+    }
+    
+    private func setupAudioSession() {
+        do {
+            try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [.allowAirPlay])
+            try AVAudioSession.sharedInstance().setActive(true)
+        } catch {
+            print("Failed to set up audio session: \(error)")
+        }
     }
 }
 
