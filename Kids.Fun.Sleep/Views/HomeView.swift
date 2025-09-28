@@ -15,6 +15,9 @@ struct HomeView: View {
                     // Welcome Section
                     welcomeSection
                     
+                    // Positive Affirmation Banner
+                    affirmationBanner
+                    
                     // Quick Start Section
                     quickStartSection
                     
@@ -31,8 +34,10 @@ struct HomeView: View {
                 }
                 .padding()
             }
-            .navigationTitle("Pride Sleep")
-            .background(Color(.systemGroupedBackground))
+            .navigationTitle("Sleep Sounds")
+            .background(
+                AnimatedRainbowBackground()
+            )
         }
         .sheet(isPresented: $showingTimerPicker) {
             TimerPickerView(selectedTimer: $selectedTimer)
@@ -46,21 +51,70 @@ struct HomeView: View {
             Text("Good evening, beautiful soul")
                 .font(.title2)
                 .fontWeight(.semibold)
+                .foregroundStyle(
+                    LinearGradient(
+                        colors: [.red, .orange, .yellow, .green, .blue, .purple],
+                        startPoint: .leading,
+                        endPoint: .trailing
+                    )
+                )
             
-            Text("Ready for a peaceful night's sleep in your safe space?")
+            Text("Sleep peacefully, love proudly.")
                 .font(.subheadline)
                 .foregroundColor(.secondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
         .background(
-            LinearGradient(
-                gradient: Gradient(colors: [Color.purple.opacity(0.1), Color.blue.opacity(0.1)]),
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
+            RoundedRectangle(cornerRadius: 12)
+                .fill(.ultraThinMaterial)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12)
+                        .stroke(
+                            LinearGradient(
+                                colors: [.red, .orange, .yellow, .green, .blue, .purple],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            ),
+                            lineWidth: 1
+                        )
+                )
         )
-        .cornerRadius(12)
+    }
+    
+    // MARK: - Affirmation Banner
+    
+    private var affirmationBanner: some View {
+        VStack(spacing: 8) {
+            Text(getRandomAffirmation())
+                .font(.subheadline)
+                .fontWeight(.medium)
+                .multilineTextAlignment(.center)
+                .foregroundStyle(
+                    LinearGradient(
+                        colors: [.red, .orange, .yellow, .green, .blue, .purple],
+                        startPoint: .leading,
+                        endPoint: .trailing
+                    )
+                )
+        }
+        .frame(maxWidth: .infinity)
+        .padding()
+        .background(
+            RoundedRectangle(cornerRadius: 12)
+                .fill(.ultraThinMaterial)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12)
+                        .stroke(
+                            LinearGradient(
+                                colors: [.red, .orange, .yellow, .green, .blue, .purple],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            ),
+                            lineWidth: 1
+                        )
+                )
+        )
     }
     
     // MARK: - Quick Start Section
@@ -215,6 +269,22 @@ struct HomeView: View {
             return meditation.title
         }
     }
+    
+    private func getRandomAffirmation() -> String {
+        let affirmations = [
+            "You are loved.",
+            "Proud dreams, peaceful sleep.",
+            "Rest easy, shine bright.",
+            "Your authentic self is beautiful.",
+            "Love flows through your dreams.",
+            "You belong here.",
+            "Sleep peacefully, love proudly.",
+            "Your journey matters.",
+            "Embrace your truth.",
+            "You are enough."
+        ]
+        return affirmations.randomElement() ?? "You are loved."
+    }
 }
 
 // MARK: - Supporting Views
@@ -222,25 +292,59 @@ struct HomeView: View {
 struct SoundCard: View {
     let sound: SleepSound
     @EnvironmentObject var audioManager: AudioManager
+    @State private var isPlaying = false
+    @State private var showRipple = false
     
     var body: some View {
         Button(action: {
             audioManager.play(.sound(sound))
-        }) {
-            VStack(alignment: .leading, spacing: 8) {
-                Image(systemName: getSoundIcon(sound.category))
-                    .font(.title2)
-                    .foregroundColor(.blue)
-                
-                Text(sound.name)
-                    .font(.caption)
-                    .fontWeight(.medium)
-                    .multilineTextAlignment(.leading)
+            withAnimation(.easeOut(duration: 0.3)) {
+                showRipple = true
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding()
-            .background(Color(.systemBackground))
-            .cornerRadius(12)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                showRipple = false
+            }
+        }) {
+            ZStack {
+                VStack(alignment: .leading, spacing: 8) {
+                    Image(systemName: getSoundIcon(sound.category))
+                        .font(.title2)
+                        .foregroundStyle(
+                            LinearGradient(
+                                colors: getCategoryColors(sound.category),
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                        )
+                    
+                    Text(sound.name)
+                        .font(.caption)
+                        .fontWeight(.medium)
+                        .multilineTextAlignment(.leading)
+                        .foregroundColor(.primary)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding()
+                .background(
+                    RoundedRectangle(cornerRadius: 12)
+                        .fill(.ultraThinMaterial)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 12)
+                                .stroke(
+                                    LinearGradient(
+                                        colors: getCategoryColors(sound.category),
+                                        startPoint: .topLeading,
+                                        endPoint: .bottomTrailing
+                                    ),
+                                    lineWidth: 1
+                                )
+                        )
+                )
+                
+                if showRipple {
+                    RainbowRippleEffect()
+                }
+            }
         }
         .buttonStyle(PlainButtonStyle())
     }
@@ -255,6 +359,19 @@ struct SoundCard: View {
             return "waveform"
         case .music:
             return "music.note"
+        }
+    }
+    
+    private func getCategoryColors(_ category: SleepSound.SoundCategory) -> [Color] {
+        switch category {
+        case .nature:
+            return [.green, .yellow]
+        case .ambient:
+            return [.blue, .teal]
+        case .noise:
+            return [.purple, .pink]
+        case .music:
+            return [.orange, .red]
         }
     }
 }
@@ -385,6 +502,63 @@ struct TimerPickerView: View {
                     presentationMode.wrappedValue.dismiss()
                 }
             )
+        }
+    }
+}
+
+// MARK: - Rainbow Ripple Effect
+
+struct RainbowRippleEffect: View {
+    @State private var scale: CGFloat = 0.5
+    @State private var opacity: Double = 1.0
+    
+    var body: some View {
+        Circle()
+            .stroke(
+                LinearGradient(
+                    colors: [.red, .orange, .yellow, .green, .blue, .purple],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                ),
+                lineWidth: 3
+            )
+            .scaleEffect(scale)
+            .opacity(opacity)
+            .onAppear {
+                withAnimation(.easeOut(duration: 0.6)) {
+                    scale = 2.0
+                    opacity = 0.0
+                }
+            }
+    }
+}
+
+// MARK: - Animated Rainbow Background
+
+struct AnimatedRainbowBackground: View {
+    @State private var animationOffset: CGFloat = 0
+    
+    var body: some View {
+        LinearGradient(
+            colors: [
+                Color.purple.opacity(0.3),
+                Color.blue.opacity(0.3),
+                Color.green.opacity(0.3),
+                Color.yellow.opacity(0.3),
+                Color.orange.opacity(0.3),
+                Color.pink.opacity(0.3)
+            ],
+            startPoint: UnitPoint(x: 0 + animationOffset, y: 0),
+            endPoint: UnitPoint(x: 1 - animationOffset, y: 1)
+        )
+        .ignoresSafeArea()
+        .onAppear {
+            withAnimation(
+                .linear(duration: 60)
+                .repeatForever(autoreverses: true)
+            ) {
+                animationOffset = 0.3
+            }
         }
     }
 }

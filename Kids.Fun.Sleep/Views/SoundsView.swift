@@ -66,8 +66,8 @@ struct SoundsView: View {
                     .padding()
                 }
             }
-            .navigationTitle("Sleep Sounds")
-            .background(Color(.systemGroupedBackground))
+            .navigationTitle("Rainbow Sounds")
+            .background(AnimatedRainbowBackground())
         }
     }
 }
@@ -86,7 +86,13 @@ struct SoundDetailCard: View {
                 HStack {
                     Image(systemName: getSoundIcon(sound.category))
                         .font(.title)
-                        .foregroundColor(.blue)
+                        .foregroundStyle(
+                            LinearGradient(
+                                colors: getCategoryColors(sound.category),
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                        )
                     
                     Spacer()
                     
@@ -94,9 +100,17 @@ struct SoundDetailCard: View {
                         .font(.caption)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 4)
-                        .background(Color.blue.opacity(0.1))
-                        .foregroundColor(.blue)
-                        .cornerRadius(8)
+                        .background(
+                            RoundedRectangle(cornerRadius: 8)
+                                .fill(
+                                    LinearGradient(
+                                        colors: getCategoryColors(sound.category),
+                                        startPoint: .leading,
+                                        endPoint: .trailing
+                                    )
+                                )
+                        )
+                        .foregroundColor(.white)
                 }
                 
                 // Title and Description
@@ -116,7 +130,13 @@ struct SoundDetailCard: View {
                 HStack {
                     Image(systemName: audioManager.isPlaying ? "pause.circle.fill" : "play.circle.fill")
                         .font(.title2)
-                        .foregroundColor(.blue)
+                        .foregroundStyle(
+                            LinearGradient(
+                                colors: [.red, .orange, .yellow, .green, .blue, .purple],
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            )
+                        )
                     
                     Text(audioManager.isPlaying ? "Playing" : "Play")
                         .font(.subheadline)
@@ -126,8 +146,21 @@ struct SoundDetailCard: View {
                 }
             }
             .padding()
-            .background(Color(.systemBackground))
-            .cornerRadius(16)
+            .background(
+                RoundedRectangle(cornerRadius: 16)
+                    .fill(.ultraThinMaterial)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 16)
+                            .stroke(
+                                LinearGradient(
+                                    colors: getCategoryColors(sound.category),
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                ),
+                                lineWidth: 1
+                            )
+                    )
+            )
             .shadow(color: .black.opacity(0.05), radius: 2, x: 0, y: 1)
         }
         .buttonStyle(PlainButtonStyle())
@@ -157,6 +190,19 @@ struct SoundDetailCard: View {
             return "music.note"
         }
     }
+    
+    private func getCategoryColors(_ category: SleepSound.SoundCategory) -> [Color] {
+        switch category {
+        case .nature:
+            return [.green, .yellow]
+        case .ambient:
+            return [.blue, .teal]
+        case .noise:
+            return [.purple, .pink]
+        case .music:
+            return [.orange, .red]
+        }
+    }
 }
 
 struct CategoryChip: View {
@@ -171,11 +217,41 @@ struct CategoryChip: View {
                 .fontWeight(.medium)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
-                .background(isSelected ? Color.blue : Color(.systemBackground))
+                .background(
+                    RoundedRectangle(cornerRadius: 20)
+                        .fill(isSelected ? AnyShapeStyle(getCategoryGradient(title)) : AnyShapeStyle(.ultraThinMaterial))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 20)
+                                .stroke(
+                                    isSelected ? getCategoryGradient(title) : LinearGradient(colors: [.clear], startPoint: .leading, endPoint: .trailing),
+                                    lineWidth: isSelected ? 2 : 0
+                                )
+                        )
+                )
                 .foregroundColor(isSelected ? .white : .primary)
-                .cornerRadius(20)
         }
         .buttonStyle(PlainButtonStyle())
+    }
+    
+    private func getCategoryGradient(_ title: String) -> LinearGradient {
+        switch title.lowercased() {
+        case "all":
+            return LinearGradient(
+                colors: [.red, .orange, .yellow, .green, .blue, .purple],
+                startPoint: .leading,
+                endPoint: .trailing
+            )
+        case "nature":
+            return LinearGradient(colors: [.green, .yellow], startPoint: .leading, endPoint: .trailing)
+        case "ambient":
+            return LinearGradient(colors: [.blue, .teal], startPoint: .leading, endPoint: .trailing)
+        case "noise":
+            return LinearGradient(colors: [.purple, .pink], startPoint: .leading, endPoint: .trailing)
+        case "music":
+            return LinearGradient(colors: [.orange, .red], startPoint: .leading, endPoint: .trailing)
+        default:
+            return LinearGradient(colors: [.blue], startPoint: .leading, endPoint: .trailing)
+        }
     }
 }
 

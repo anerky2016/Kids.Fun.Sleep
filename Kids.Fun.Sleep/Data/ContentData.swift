@@ -25,45 +25,45 @@ class ContentData: ObservableObject {
                 duration: nil
             ),
             SleepSound(
-                name: "Ocean Waves",
-                fileName: "ocean",
+                name: "Unity Waves",
+                fileName: "unity_waves",
                 category: .nature,
-                description: "Calming ocean waves for peaceful sleep",
+                description: "Ocean waves symbolizing togetherness and acceptance",
                 duration: nil
             ),
             SleepSound(
-                name: "Pride Fireplace",
-                fileName: "pride_fireplace",
+                name: "Equality Fireplace",
+                fileName: "equality_fireplace",
                 category: .ambient,
-                description: "Warm, welcoming fireplace sounds",
+                description: "Cozy warmth symbolizing inclusivity and love",
                 duration: nil
             ),
             SleepSound(
-                name: "White Noise",
-                fileName: "white_noise",
+                name: "Pride Noise",
+                fileName: "pride_noise",
                 category: .noise,
-                description: "Consistent white noise for focus",
+                description: "Neutral, affirming white noise for focus",
                 duration: nil
             ),
             SleepSound(
-                name: "Pink Noise",
-                fileName: "pink_noise",
+                name: "Love Noise",
+                fileName: "love_noise",
                 category: .noise,
-                description: "Soothing pink noise for relaxation",
+                description: "Soft pink noise emphasizing comfort and love",
                 duration: nil
             ),
             SleepSound(
-                name: "Brown Noise",
-                fileName: "brown_noise",
+                name: "Deep Pride",
+                fileName: "deep_pride",
                 category: .noise,
-                description: "Deep brown noise for deep sleep",
+                description: "Grounding brown noise for deep, proud sleep",
                 duration: nil
             ),
             SleepSound(
-                name: "Gentle Fan",
-                fileName: "fan",
+                name: "Acceptance Fan",
+                fileName: "acceptance_fan",
                 category: .ambient,
-                description: "Gentle fan sounds for comfort",
+                description: "Gentle fan sounds for comfort and acceptance",
                 duration: nil
             ),
             SleepSound(
