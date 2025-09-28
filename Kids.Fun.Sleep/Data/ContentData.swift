@@ -21,56 +21,56 @@ class ContentData: ObservableObject {
                 name: "Rainbow Rain",
                 fileName: "rainbow_rain",
                 category: .nature,
-                description: "Gentle rain with rainbow energy",
+                description: "Gentle rain with radiant harmony",
                 duration: nil
             ),
             SleepSound(
                 name: "Unity Waves",
                 fileName: "unity_waves",
                 category: .nature,
-                description: "Ocean waves symbolizing togetherness and acceptance",
+                description: "Calming tides for inner peace",
                 duration: nil
             ),
             SleepSound(
                 name: "Equality Fireplace",
                 fileName: "equality_fireplace",
                 category: .ambient,
-                description: "Cozy warmth symbolizing inclusivity and love",
+                description: "Warmth, balance and belonging",
                 duration: nil
             ),
             SleepSound(
                 name: "Pride Noise",
                 fileName: "pride_noise",
                 category: .noise,
-                description: "Neutral, affirming white noise for focus",
+                description: "Consistent sound for focus & clarity",
                 duration: nil
             ),
             SleepSound(
                 name: "Love Noise",
                 fileName: "love_noise",
                 category: .noise,
-                description: "Soft pink noise emphasizing comfort and love",
+                description: "Soft tones for comfort & relaxation",
                 duration: nil
             ),
             SleepSound(
                 name: "Deep Pride",
                 fileName: "deep_pride",
                 category: .noise,
-                description: "Grounding brown noise for deep, proud sleep",
+                description: "Grounded sound for restful sleep",
                 duration: nil
             ),
             SleepSound(
                 name: "Acceptance Fan",
                 fileName: "acceptance_fan",
                 category: .ambient,
-                description: "Gentle fan sounds for comfort and acceptance",
+                description: "Gentle breeze of acceptance",
                 duration: nil
             ),
             SleepSound(
                 name: "Rainbow Forest",
                 fileName: "rainbow_forest",
                 category: .nature,
-                description: "Forest ambience with magical rainbow energy",
+                description: "Whispering trees in harmony",
                 duration: nil
             )
         ]

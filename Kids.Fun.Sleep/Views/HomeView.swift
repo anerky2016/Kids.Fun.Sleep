@@ -48,16 +48,23 @@ struct HomeView: View {
     
     private var welcomeSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Good evening, beautiful soul")
-                .font(.title2)
-                .fontWeight(.semibold)
+            Text("Sleep Sounds")
+                .font(.largeTitle)
+                .fontWeight(.light)
                 .foregroundStyle(
                     LinearGradient(
-                        colors: [.red, .orange, .yellow, .green, .blue, .purple],
+                        colors: [
+                            Color(red: 0.8, green: 0.7, blue: 0.9), // Muted lavender
+                            Color(red: 0.9, green: 0.6, blue: 0.7), // Warm coral
+                            Color(red: 0.6, green: 0.8, blue: 0.8), // Soft teal
+                            Color(red: 0.9, green: 0.8, blue: 0.6), // Champagne gold
+                            Color(red: 0.9, green: 0.7, blue: 0.8)  // Dusty rose
+                        ],
                         startPoint: .leading,
                         endPoint: .trailing
                     )
                 )
+                .shadow(color: .black.opacity(0.1), radius: 2, x: 0, y: 1)
             
             Text("Sleep peacefully, love proudly.")
                 .font(.subheadline)
@@ -72,7 +79,11 @@ struct HomeView: View {
                     RoundedRectangle(cornerRadius: 12)
                         .stroke(
                             LinearGradient(
-                                colors: [.red, .orange, .yellow, .green, .blue, .purple],
+                                colors: [
+                                    Color(red: 0.8, green: 0.7, blue: 0.9).opacity(0.3),
+                                    Color(red: 0.9, green: 0.6, blue: 0.7).opacity(0.3),
+                                    Color(red: 0.6, green: 0.8, blue: 0.8).opacity(0.3)
+                                ],
                                 startPoint: .topLeading,
                                 endPoint: .bottomTrailing
                             ),
@@ -88,11 +99,15 @@ struct HomeView: View {
         VStack(spacing: 8) {
             Text(getRandomAffirmation())
                 .font(.subheadline)
-                .fontWeight(.medium)
+                .fontWeight(.light)
                 .multilineTextAlignment(.center)
                 .foregroundStyle(
                     LinearGradient(
-                        colors: [.red, .orange, .yellow, .green, .blue, .purple],
+                        colors: [
+                            Color(red: 0.8, green: 0.7, blue: 0.9), // Muted lavender
+                            Color(red: 0.9, green: 0.6, blue: 0.7), // Warm coral
+                            Color(red: 0.6, green: 0.8, blue: 0.8)  // Soft teal
+                        ],
                         startPoint: .leading,
                         endPoint: .trailing
                     )
@@ -107,7 +122,11 @@ struct HomeView: View {
                     RoundedRectangle(cornerRadius: 12)
                         .stroke(
                             LinearGradient(
-                                colors: [.red, .orange, .yellow, .green, .blue, .purple],
+                                colors: [
+                                    Color(red: 0.8, green: 0.7, blue: 0.9).opacity(0.2),
+                                    Color(red: 0.9, green: 0.6, blue: 0.7).opacity(0.2),
+                                    Color(red: 0.6, green: 0.8, blue: 0.8).opacity(0.2)
+                                ],
                                 startPoint: .topLeading,
                                 endPoint: .bottomTrailing
                             ),
@@ -272,18 +291,18 @@ struct HomeView: View {
     
     private func getRandomAffirmation() -> String {
         let affirmations = [
-            "You are loved.",
-            "Proud dreams, peaceful sleep.",
-            "Rest easy, shine bright.",
-            "Your authentic self is beautiful.",
-            "Love flows through your dreams.",
-            "You belong here.",
-            "Sleep peacefully, love proudly.",
-            "Your journey matters.",
-            "Embrace your truth.",
-            "You are enough."
+            "Rest with pride.",
+            "Peaceful sleep, proud heart.",
+            "Calm. Proud. You.",
+            "Sleep in your truth.",
+            "Rest easy, be you.",
+            "Peaceful dreams, authentic self.",
+            "Sleep with love.",
+            "Rest in acceptance.",
+            "Peaceful night, proud soul.",
+            "Sleep well, be free."
         ]
-        return affirmations.randomElement() ?? "You are loved."
+        return affirmations.randomElement() ?? "Rest with pride."
     }
 }
 
@@ -293,58 +312,56 @@ struct SoundCard: View {
     let sound: SleepSound
     @EnvironmentObject var audioManager: AudioManager
     @State private var isPlaying = false
-    @State private var showRipple = false
+    @State private var showGlow = false
     
     var body: some View {
         Button(action: {
             audioManager.play(.sound(sound))
-            withAnimation(.easeOut(duration: 0.3)) {
-                showRipple = true
+            withAnimation(.easeOut(duration: 0.4)) {
+                showGlow = true
             }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-                showRipple = false
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+                showGlow = false
             }
         }) {
-            ZStack {
-                VStack(alignment: .leading, spacing: 8) {
-                    Image(systemName: getSoundIcon(sound.category))
-                        .font(.title2)
-                        .foregroundStyle(
-                            LinearGradient(
-                                colors: getCategoryColors(sound.category),
-                                startPoint: .topLeading,
-                                endPoint: .bottomTrailing
-                            )
+            VStack(alignment: .leading, spacing: 8) {
+                Image(systemName: getSoundIcon(sound.category))
+                    .font(.title2)
+                    .foregroundStyle(
+                        LinearGradient(
+                            colors: getElegantCategoryColors(sound.category),
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
                         )
-                    
-                    Text(sound.name)
-                        .font(.caption)
-                        .fontWeight(.medium)
-                        .multilineTextAlignment(.leading)
-                        .foregroundColor(.primary)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding()
-                .background(
-                    RoundedRectangle(cornerRadius: 12)
-                        .fill(.ultraThinMaterial)
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 12)
-                                .stroke(
-                                    LinearGradient(
-                                        colors: getCategoryColors(sound.category),
-                                        startPoint: .topLeading,
-                                        endPoint: .bottomTrailing
-                                    ),
-                                    lineWidth: 1
-                                )
-                        )
-                )
+                    )
                 
-                if showRipple {
-                    RainbowRippleEffect()
-                }
+                Text(sound.name)
+                    .font(.caption)
+                    .fontWeight(.medium)
+                    .multilineTextAlignment(.leading)
+                    .foregroundColor(.primary)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding()
+            .background(
+                RoundedRectangle(cornerRadius: 12)
+                    .fill(.ultraThinMaterial)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 12)
+                            .stroke(
+                                LinearGradient(
+                                    colors: getElegantCategoryColors(sound.category).map { $0.opacity(0.3) },
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                ),
+                                lineWidth: 1
+                            )
+                    )
+                    .shadow(
+                        color: showGlow ? getElegantCategoryColors(sound.category).first?.opacity(0.3) ?? .clear : .clear,
+                        radius: showGlow ? 8 : 0
+                    )
+            )
         }
         .buttonStyle(PlainButtonStyle())
     }
@@ -372,6 +389,31 @@ struct SoundCard: View {
             return [.purple, .pink]
         case .music:
             return [.orange, .red]
+        }
+    }
+    
+    private func getElegantCategoryColors(_ category: SleepSound.SoundCategory) -> [Color] {
+        switch category {
+        case .nature:
+            return [
+                Color(red: 0.6, green: 0.8, blue: 0.8), // Soft teal
+                Color(red: 0.9, green: 0.8, blue: 0.6)  // Champagne gold
+            ]
+        case .ambient:
+            return [
+                Color(red: 0.8, green: 0.7, blue: 0.9), // Muted lavender
+                Color(red: 0.6, green: 0.8, blue: 0.8)  // Soft teal
+            ]
+        case .noise:
+            return [
+                Color(red: 0.9, green: 0.6, blue: 0.7), // Warm coral
+                Color(red: 0.9, green: 0.7, blue: 0.8)  // Dusty rose
+            ]
+        case .music:
+            return [
+                Color(red: 0.9, green: 0.8, blue: 0.6), // Champagne gold
+                Color(red: 0.9, green: 0.6, blue: 0.7)  // Warm coral
+            ]
         }
     }
 }
@@ -539,25 +581,31 @@ struct AnimatedRainbowBackground: View {
     @State private var animationOffset: CGFloat = 0
     
     var body: some View {
-        LinearGradient(
-            colors: [
-                Color.purple.opacity(0.3),
-                Color.blue.opacity(0.3),
-                Color.green.opacity(0.3),
-                Color.yellow.opacity(0.3),
-                Color.orange.opacity(0.3),
-                Color.pink.opacity(0.3)
-            ],
-            startPoint: UnitPoint(x: 0 + animationOffset, y: 0),
-            endPoint: UnitPoint(x: 1 - animationOffset, y: 1)
-        )
-        .ignoresSafeArea()
+        ZStack {
+            // Deep midnight blue base
+            Color(red: 0.05, green: 0.1, blue: 0.2)
+                .ignoresSafeArea()
+            
+            // Subtle pride shimmer overlay
+            LinearGradient(
+                colors: [
+                    Color(red: 0.8, green: 0.7, blue: 0.9).opacity(0.1), // Muted lavender
+                    Color(red: 0.9, green: 0.6, blue: 0.7).opacity(0.1), // Warm coral
+                    Color(red: 0.6, green: 0.8, blue: 0.8).opacity(0.1), // Soft teal
+                    Color(red: 0.9, green: 0.8, blue: 0.6).opacity(0.1), // Champagne gold
+                    Color(red: 0.9, green: 0.7, blue: 0.8).opacity(0.1)  // Dusty rose
+                ],
+                startPoint: UnitPoint(x: 0 + animationOffset, y: 0),
+                endPoint: UnitPoint(x: 1 - animationOffset, y: 1)
+            )
+            .ignoresSafeArea()
+        }
         .onAppear {
             withAnimation(
-                .linear(duration: 60)
+                .linear(duration: 120)
                 .repeatForever(autoreverses: true)
             ) {
-                animationOffset = 0.3
+                animationOffset = 0.2
             }
         }
     }

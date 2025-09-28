@@ -88,7 +88,7 @@ struct SoundDetailCard: View {
                         .font(.title)
                         .foregroundStyle(
                             LinearGradient(
-                                colors: getCategoryColors(sound.category),
+                                colors: getElegantCategoryColors(sound.category),
                                 startPoint: .topLeading,
                                 endPoint: .bottomTrailing
                             )
@@ -104,13 +104,13 @@ struct SoundDetailCard: View {
                             RoundedRectangle(cornerRadius: 8)
                                 .fill(
                                     LinearGradient(
-                                        colors: getCategoryColors(sound.category),
+                                        colors: getElegantCategoryColors(sound.category).map { $0.opacity(0.2) },
                                         startPoint: .leading,
                                         endPoint: .trailing
                                     )
                                 )
                         )
-                        .foregroundColor(.white)
+                        .foregroundColor(.primary)
                 }
                 
                 // Title and Description
@@ -132,7 +132,7 @@ struct SoundDetailCard: View {
                         .font(.title2)
                         .foregroundStyle(
                             LinearGradient(
-                                colors: [.red, .orange, .yellow, .green, .blue, .purple],
+                                colors: getElegantCategoryColors(sound.category),
                                 startPoint: .leading,
                                 endPoint: .trailing
                             )
@@ -140,7 +140,7 @@ struct SoundDetailCard: View {
                     
                     Text(audioManager.isPlaying ? "Playing" : "Play")
                         .font(.subheadline)
-                        .fontWeight(.medium)
+                        .fontWeight(.light)
                     
                     Spacer()
                 }
@@ -153,7 +153,7 @@ struct SoundDetailCard: View {
                         RoundedRectangle(cornerRadius: 16)
                             .stroke(
                                 LinearGradient(
-                                    colors: getCategoryColors(sound.category),
+                                    colors: getElegantCategoryColors(sound.category).map { $0.opacity(0.3) },
                                     startPoint: .topLeading,
                                     endPoint: .bottomTrailing
                                 ),
@@ -203,6 +203,31 @@ struct SoundDetailCard: View {
             return [.orange, .red]
         }
     }
+    
+    private func getElegantCategoryColors(_ category: SleepSound.SoundCategory) -> [Color] {
+        switch category {
+        case .nature:
+            return [
+                Color(red: 0.6, green: 0.8, blue: 0.8), // Soft teal
+                Color(red: 0.9, green: 0.8, blue: 0.6)  // Champagne gold
+            ]
+        case .ambient:
+            return [
+                Color(red: 0.8, green: 0.7, blue: 0.9), // Muted lavender
+                Color(red: 0.6, green: 0.8, blue: 0.8)  // Soft teal
+            ]
+        case .noise:
+            return [
+                Color(red: 0.9, green: 0.6, blue: 0.7), // Warm coral
+                Color(red: 0.9, green: 0.7, blue: 0.8)  // Dusty rose
+            ]
+        case .music:
+            return [
+                Color(red: 0.9, green: 0.8, blue: 0.6), // Champagne gold
+                Color(red: 0.9, green: 0.6, blue: 0.7)  // Warm coral
+            ]
+        }
+    }
 }
 
 struct CategoryChip: View {
@@ -214,21 +239,25 @@ struct CategoryChip: View {
         Button(action: action) {
             Text(title)
                 .font(.subheadline)
-                .fontWeight(.medium)
+                .fontWeight(.light)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
                 .background(
                     RoundedRectangle(cornerRadius: 20)
-                        .fill(isSelected ? AnyShapeStyle(getCategoryGradient(title)) : AnyShapeStyle(.ultraThinMaterial))
+                        .fill(.ultraThinMaterial)
                         .overlay(
                             RoundedRectangle(cornerRadius: 20)
                                 .stroke(
-                                    isSelected ? getCategoryGradient(title) : LinearGradient(colors: [.clear], startPoint: .leading, endPoint: .trailing),
-                                    lineWidth: isSelected ? 2 : 0
+                                    isSelected ? getElegantCategoryGradient(title) : LinearGradient(colors: [.gray.opacity(0.3)], startPoint: .leading, endPoint: .trailing),
+                                    lineWidth: isSelected ? 1.5 : 1
                                 )
                         )
+                        .shadow(
+                            color: isSelected ? Color(red: 0.8, green: 0.7, blue: 0.9).opacity(0.2) : .clear,
+                            radius: isSelected ? 4 : 0
+                        )
                 )
-                .foregroundColor(isSelected ? .white : .primary)
+                .foregroundColor(isSelected ? .primary : .secondary)
         }
         .buttonStyle(PlainButtonStyle())
     }
@@ -251,6 +280,65 @@ struct CategoryChip: View {
             return LinearGradient(colors: [.orange, .red], startPoint: .leading, endPoint: .trailing)
         default:
             return LinearGradient(colors: [.blue], startPoint: .leading, endPoint: .trailing)
+        }
+    }
+    
+    private func getElegantCategoryGradient(_ title: String) -> LinearGradient {
+        switch title.lowercased() {
+        case "all":
+            return LinearGradient(
+                colors: [
+                    Color(red: 0.8, green: 0.7, blue: 0.9), // Muted lavender
+                    Color(red: 0.9, green: 0.6, blue: 0.7), // Warm coral
+                    Color(red: 0.6, green: 0.8, blue: 0.8), // Soft teal
+                    Color(red: 0.9, green: 0.8, blue: 0.6), // Champagne gold
+                    Color(red: 0.9, green: 0.7, blue: 0.8)  // Dusty rose
+                ],
+                startPoint: .leading,
+                endPoint: .trailing
+            )
+        case "nature":
+            return LinearGradient(
+                colors: [
+                    Color(red: 0.6, green: 0.8, blue: 0.8), // Soft teal
+                    Color(red: 0.9, green: 0.8, blue: 0.6)  // Champagne gold
+                ],
+                startPoint: .leading,
+                endPoint: .trailing
+            )
+        case "ambient":
+            return LinearGradient(
+                colors: [
+                    Color(red: 0.8, green: 0.7, blue: 0.9), // Muted lavender
+                    Color(red: 0.6, green: 0.8, blue: 0.8)  // Soft teal
+                ],
+                startPoint: .leading,
+                endPoint: .trailing
+            )
+        case "noise":
+            return LinearGradient(
+                colors: [
+                    Color(red: 0.9, green: 0.6, blue: 0.7), // Warm coral
+                    Color(red: 0.9, green: 0.7, blue: 0.8)  // Dusty rose
+                ],
+                startPoint: .leading,
+                endPoint: .trailing
+            )
+        case "music":
+            return LinearGradient(
+                colors: [
+                    Color(red: 0.9, green: 0.8, blue: 0.6), // Champagne gold
+                    Color(red: 0.9, green: 0.6, blue: 0.7)  // Warm coral
+                ],
+                startPoint: .leading,
+                endPoint: .trailing
+            )
+        default:
+            return LinearGradient(
+                colors: [Color(red: 0.8, green: 0.7, blue: 0.9)],
+                startPoint: .leading,
+                endPoint: .trailing
+            )
         }
     }
 }
